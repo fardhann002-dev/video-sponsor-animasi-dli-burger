@@ -1,11 +1,12 @@
-# Original music + sound effects, synthesised from scratch. music.py 1|2 out.wav
+# Original music + sound effects, synthesised from scratch. music.py 1|2 out.wav [--no-music] (effects only)
 import sys, numpy as np, wave
 from scipy.signal import butter, sosfilt, fftconvolve
-SR=48000; which=sys.argv[1]; out=sys.argv[2]; rng=np.random.default_rng(7)
+SR=48000; which=sys.argv[1]; out=sys.argv[2]; rng=np.random.default_rng(7); NM='--no-music' in sys.argv
 T={'1':860/30,'2':750/30}[which]; N=int(T*SR); L=np.zeros(N+SR*3); R=L.copy(); DK=np.ones(N+SR*3)
 f=lambda m:440*2**((m-69)/12)
 def flt(x,kind,fc): return sosfilt(butter(2,np.array(fc)/(SR/2),kind,output='sos'),x)
 def add(x,t,g=1,pan=0,bus=None):
+    if x is None: return
     i=int(t*SR); 
     if i<0 or i>=len(L): return
     x=x[:len(L)-i]*g; L[i:i+len(x)]+=x*np.sqrt((1-pan)/2)*1.414; R[i:i+len(x)]+=x*np.sqrt((1+pan)/2)*1.414
@@ -30,8 +31,10 @@ def saw(m,d,cut):
 def whoosh(d=.45,up=1):
     t=tt(d); n=rng.standard_normal(len(t)); e=np.sin(np.pi*(t/d)**(1.6 if up else .6))**2
     return (flt(n,'band',[500,2200])*(1-t/d)+flt(n,'band',[2000,8000])*(t/d))*e
-def riser(d): t=tt(d); return (flt(rng.standard_normal(len(t)),'high',2500)*.5+.35*np.sin(2*np.pi*(200*t+500*t**2/d)))*(t/d)**2.4
-def boom(): t=tt(1.5); return np.sin(2*np.pi*(36*t+60*(1-np.exp(-t*14))/14))*np.exp(-t*3)+flt(rng.standard_normal(len(t))*np.exp(-t*9),'low',900)*.8
+def riser(d):
+    if NM: return None
+    t=tt(d); return (flt(rng.standard_normal(len(t)),'high',2500)*.5+.35*np.sin(2*np.pi*(200*t+500*t**2/d)))*(t/d)**2.4
+def boom(): t=tt(1.5); return (.4 if NM else 1)*(np.sin(2*np.pi*(36*t+60*(1-np.exp(-t*14))/14))*np.exp(-t*3)+flt(rng.standard_normal(len(t))*np.exp(-t*9),'low',900)*.8)
 def splash():
     t=tt(1.7); n=rng.standard_normal(len(t)); x=flt(n,'band',[700,7000])*np.exp(-t*4)*np.minimum(t*60,1)+flt(n,'low',500)*np.exp(-t*8)*1.6
     for _ in range(26): 
@@ -44,12 +47,13 @@ def shutter():
     for s,g in((0,1),(.075,.8)): q=tt(.03); k=int(s*SR); x[k:k+len(q)]+=flt(rng.standard_normal(len(q))*np.exp(-q*160),'band',[1800,9000])*g*1.8
     return x
 def cash(t0,g=.3):
+    if NM: add(bell(95,.3),t0,g*.7); add(bell(100,.8),t0+.07,g); return  # plain coin sound, not a chord
     for i,m in enumerate((84,88,91,96)): add(bell(m),t0+i*.07,g,(-.4,.4,-.2,.2)[i])
 kicks=[]
 def K(t,g=.95): add(kick(),t,g); kicks.append(t)
 if which=='1':                      # 100 BPM, half-time, minor
     B=.6; ch=[(45,(57,60,64)),(41,(57,60,65)),(48,(55,60,64)),(43,(55,59,62))]; nb=int(T/B)+1
-    for b in range(nb):
+    for b in range(0 if NM else nb):
         t=b*B; root,tri=ch[(b//4)%4]; bar=b%4; full=t<8.3 or t>=14.4
         quiet=9.6<=t<11.9
         if b*B>=28.2: break
@@ -70,16 +74,16 @@ if which=='1':                      # 100 BPM, half-time, minor
             for m in tri: add(saw(m,B*3.9,700),t,.07)
     for c in(1.2,2.4,4.8,8.4,9.6,14.4,16.8,19.2,24.0): add(whoosh(),c-.3,.34,rng.uniform(-.4,.4))
     for p in(.75,3.0,5.4,6.6,9.8,15.0,16.85,19.9,24.95): add(pop(),p,.4)
-    for i in range(22): add(tick(76+i*.9),10.3+1.5*(i/22)**1.25,.26)
-    add(boom(),0,.7); add(boom(),11.8,.95); add(bell(81),11.8,.25); add(riser(1.0),16.4,.3); add(boom(),17.4,.9); cash(17.45,.32)
+    for i in range(22): add(tick(84 if NM else 76+i*.9),10.3+1.5*(i/22)**1.25,.26)
+    add(boom(),0,.7); add(boom(),11.8,.95); add(None if NM else bell(81),11.8,.25); add(riser(1.0),16.4,.3); add(boom(),17.4,.9); cash(17.45,.32)
     add(riser(1.6),19.9,.2); add(splash(),21.5,.75); add(boom(),21.6,.55); add(boom(),24.0,.6); cash(24.35,.18)
     for i in range(4): add(whoosh(.25),25.3+i*.25-.1,.1)
-    for m in(45,57,60,64,69): add(pluck(m,2.2),27.6,.3)
+    for m in() if NM else (45,57,60,64,69): add(pluck(m,2.2),27.6,.3)
     add(boom(),27.6,.4)
 else:                               # 120 BPM, bright, major
     B=.5; ch=[(48,(60,64,67,72)),(43,(59,62,67,71)),(45,(60,64,69,72)),(41,(60,65,69,72))]; nb=int(T/B)+1
     mel=[76,None,79,76,None,74,72,None, 74,None,79,74,None,71,74,None, 72,None,76,72,None,69,72,None, 69,None,72,77,None,76,74,None]
-    for b in range(nb):
+    for b in range(0 if NM else nb):
         t=b*B; root,tri=ch[(b//4)%4]
         if t>=24.0: break
         soft=16.95<t<17.4
@@ -99,14 +103,14 @@ else:                               # 120 BPM, bright, major
     add(boom(),.95,.5); add(boom(),8.05,.6); add(boom(),9.0,.45); cash(.98,.24)
     for s in(9.0,11.0,13.0,15.0): add(shutter(),s+.12,.55)
     for s in(9.55,11.55,13.55,15.55): cash(s,.13)
-    for i,s in enumerate((17.5,18,18.5,19,19.5)): add(whoosh(.22),s-.08,.18); add(bell((96,91,88,84,79)[i]),s+.05,.2)
+    for i,s in enumerate((17.5,18,18.5,19,19.5)): add(whoosh(.22),s-.08,.18); add(pop() if NM else bell((96,91,88,84,79)[i]),s+.05,.35 if NM else .2)
     cash(17.55,.25); add(boom(),21,.5)
-    for m in(48,60,64,67,72,76): add(pluck(m,2.0,.42),24.0,.26)
-    add(bell(84),24.0,.2)
+    for m in() if NM else (48,60,64,67,72,76): add(pluck(m,2.0,.42),24.0,.26)
+    if not NM: add(bell(84),24.0,.2)
 # light room + duck under kicks
 ir=tt(.9); 
 for ch_ in(0,1):
     x=(L,R)[ch_]; h=flt(rng.standard_normal(len(ir))*np.exp(-ir*7),'band',[300,6000]); w=fftconvolve(x,h/np.sqrt((h**2).sum()))[:len(x)]; x+=.09*w
 M=np.stack([L,R],1)[:N]; fade=int(.35*SR); M[-fade:]*=np.linspace(1,0,fade)[:,None]
-M=np.tanh(M*1.1)/1.1; M*=.89/np.abs(M).max()
+M=np.tanh(M*1.1)/1.1; M*=.55 if NM else .89/np.abs(M).max()
 w=wave.open(out,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((M*32767).astype(np.int16).tobytes()); w.close(); print(out,T,'rms',np.sqrt((M**2).mean()).round(3),'nan',np.isnan(M).any())
