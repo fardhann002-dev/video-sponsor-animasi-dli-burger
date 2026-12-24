@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="v2.css">
+<style>
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(fonts/poppins-latin-900-normal.woff2)}
+.page{background:radial-gradient(ellipse 900px 1000px at 760px 860px,#16407a 0%,#0B2545 48%,#050f22 100%)}
+.rays{position:absolute;left:760px;top:880px;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.10) 0deg 5deg,rgba(255,210,63,0) 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 300px,transparent 900px);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 300px,transparent 900px)}
+.halo{position:absolute;left:770px;top:720px;width:1150px;height:1150px;margin:-575px 0 0 -575px;border-radius:50%;background:radial-gradient(rgba(255,222,110,.85),rgba(255,196,50,.32) 38%,rgba(255,196,50,0) 66%)}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,210,63,.35)}
+.cut{position:absolute;left:0;top:0;width:1080px;height:1440px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.spark{position:absolute;fill:#FFD23F;filter:drop-shadow(0 0 10px rgba(255,210,63,.8))}
+.spark.w{fill:#fff}
+.left{position:absolute;left:66px;top:300px;width:480px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.22em;color:#0B2545;background:#FFD23F;padding:7px 16px 6px;border-radius:6px}
+.scr{font-family:Herr;color:#FFD23F;font-size:196px;line-height:.6;margin:58px 0 0 -6px;transform:rotate(-6deg);transform-origin:left;text-shadow:0 6px 24px rgba(0,0,0,.4)}
+.jp{font-weight:800;font-size:104px;letter-spacing:-.045em;line-height:.95;margin-top:10px}
+.sub{font-weight:500;font-size:36px;margin-top:20px;opacity:.95}
+.sub b{font-weight:700;color:#FFD23F}
+.ticket{position:relative;display:inline-block;margin-top:44px;background:#FFD23F;color:#0B2545;padding:14px 28px 16px;border-radius:14px;transform:rotate(-3deg);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ticket small{display:block;font-weight:700;font-size:18px;letter-spacing:.2em;border-bottom:2px dashed rgba(11,37,69,.45);padding-bottom:6px;margin-bottom:4px}
+.ticket span{display:block;font-weight:900;font-size:76px;letter-spacing:-.04em;line-height:1}
+.strip{position:absolute;left:0;bottom:0;width:1080px;height:134px;padding-top:26px;text-align:center;white-space:nowrap;background:rgba(5,15,34,.92);border-top:5px solid #FFD23F}
+.strip .l1{font-weight:500;font-size:25px;display:flex;justify-content:center;align-items:center;gap:14px}
+.strip .k{background:#FFD23F;color:#0B2545;font-weight:700;font-size:20px;letter-spacing:.14em;padding:6px 14px 5px;border-radius:6px}
+.strip .l1 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFD23F}
+.strip .l1 b{color:#FFD23F;font-weight:700}
+.strip .l2{margin-top:14px;font-weight:500;font-size:19px;opacity:.85}
+</style></head><body>
+<div class="page">
+  <div class="rays"></div>
+  <div class="halo"></div>
+  <div class="ring" style="left:420px;top:560px;width:680px;height:680px"></div>
+  <div class="ring" style="left:340px;top:480px;width:840px;height:840px;opacity:.5"></div>
+  <img class="cut" src="img/alb_c_cut.png">
+  <svg class="spark" style="left:960px;top:820px;width:46px" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></svg>
+  <svg class="spark w" style="left:1010px;top:770px;width:22px" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></svg>
+  <svg class="spark" style="left:520px;top:1080px;width:34px" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></svg>
+  <svg class="spark w" style="left:900px;top:420px;width:28px" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></svg>
+  <svg class="spark" style="left:560px;top:470px;width:24px" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></svg>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">Obara</div><div class="c">Kolam<br>CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <div class="left">
+    <span class="kick">JACKPOT ALBINO</span>
+    <div class="scr">Pecah</div>
+    <div class="jp">Jackpot!</div>
+    <div class="sub">Ikan <b>albino</b> naik lagi<br>di Obara</div>
+    <div class="ticket"><small>BAWA PULANG</small><span>Rp50.000</span></div>
+  </div>
+  <div class="strip">
+    <div class="l1"><span class="k">JACKPOT</span>Albino <b>50rb</b><i></i>Bungkik <b>50rb</b><i></i>5 up <b>50rb</b><i></i>10 up <b>100rb</b></div>
+    <div class="l2">Tiket 10rb/sesi · Buka tiap hari 06.00–00.00 · Jl. Raya Tajem, Kadisoka (samping Bakso Restu)</div>
+  </div>
+  <div class="grain"></div>
+</div>
+<script>
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','900 100px Pop','italic 500 16px Inter','500 15px Inter','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script>
+</body></html>

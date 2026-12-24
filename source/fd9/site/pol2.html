@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Pop;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:DMS;src:url(fonts/dms.woff2)}
+@font-face{font-family:Cav;src:url(fonts/caveat.woff2)}
+@font-face{font-family:Herr;src:url(fonts/herr.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+:root{--navy:#0B2545;--y:#FFD23F;--cream:#F6EFE2}
+.page{position:relative;width:1080px;height:1440px;overflow:hidden;background:#06142c;color:#fff;font-family:Pop}
+.abs{position:absolute}
+.full{position:absolute;left:0;top:0;width:1080px;height:1440px}
+.grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.top{left:60px;right:60px;top:52px;display:flex;align-items:center;justify-content:space-between}
+.top .l{display:flex;align-items:center;gap:14px}
+.top img{width:62px;height:62px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.top .n{font-weight:700;font-size:25px;line-height:1.05}
+.top .n small{display:block;font-family:Inter;font-weight:600;font-size:15px;letter-spacing:.12em;opacity:.75;margin-top:3px}
+.top .r{font-family:Inter;font-weight:600;font-size:16px;letter-spacing:.24em;opacity:.8;text-align:right;line-height:1.5}
+.top .r b{color:var(--y);font-weight:600}
+.kick{left:0;width:1080px;top:124px;text-align:center;font-family:Inter;font-weight:600;font-size:18px;letter-spacing:.42em;color:var(--y)}
+.hl{left:0;width:1080px;top:180px;display:flex;justify-content:center;align-items:flex-end;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.hl .s{font-family:Herr;font-size:168px;line-height:.62;margin-right:8px;position:relative;z-index:1;color:var(--y)}
+.hl .p{font-family:DMS;font-size:132px;line-height:1;letter-spacing:-.01em;color:var(--cream)}
+.pol{left:156px;top:356px;width:768px;padding:24px 24px 0;background:#FBFAF6;box-shadow:0 2px 6px rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.5)}
+.pol img{display:block;width:720px;height:815px}
+.pol .cap{height:104px;display:flex;align-items:center;justify-content:center;font-family:Cav;font-size:56px;line-height:1;color:#12305c}
+.back{left:156px;top:356px;width:768px;height:943px;background:#E9E2D3;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.tape{width:190px;height:52px;background:repeating-linear-gradient(90deg,rgba(255,226,140,.62) 0 6px,rgba(255,236,170,.62) 6px 12px);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.stk{width:224px;height:224px;border-radius:50%;background:var(--y);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.stk:before{content:"";position:absolute;inset:9px;border:2px dashed rgba(11,37,69,.5);border-radius:50%}
+.stk .a{font-family:Inter;font-weight:600;font-size:15px;letter-spacing:.26em}
+.stk .b{font-family:DMS;font-size:47px;margin:6px 0 4px}
+.stk .c{font-weight:800;font-size:31px}
+.jp{left:0;width:1080px;top:1340px;display:flex;justify-content:center;align-items:center;gap:12px;font-weight:600;font-size:21px;white-space:nowrap}
+.jp .k{background:var(--y);color:var(--navy);font-weight:800;font-size:16px;letter-spacing:.16em;padding:5px 12px 4px;border-radius:4px}
+.jp i{font-style:normal;color:var(--y)}
+.inf{left:0;width:1080px;top:1384px;text-align:center;font-family:Inter;font-weight:600;font-size:16.5px;opacity:.85;white-space:nowrap}
+.inf i{font-style:normal;color:var(--y);margin:0 6px}
+svg.d{position:absolute;overflow:visible}
+.ln{stroke:var(--y);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sp{fill:var(--y)}
+</style></head><body>
+<div id="root"></div>
+<script>
+const SP='M0 -1 C .12 -.12 .12 -.12 1 0 C .12 .12 .12 .12 0 1 C -.12 .12 -.12 .12 -1 0 C -.12 -.12 -.12 -.12 0 -1Z';
+const spark=(x,y,r,o=1)=>`<svg class="d" style="left:${x}px;top:${y}px" width="1" height="1"><path class="sp" opacity="${o}" transform="scale(${r})" d="${SP}"/></svg>`;
+const P=[
+ {img:'p1',no:'01',kick:'STRIKE SORE',cap:'albino naik pas sunset!',fish:'Albino',rot:-2.4,sx:790,sy:1012,sr:9},
+ {img:'p2',no:'02',kick:'STRIKE SIANG',cap:'strike bareng, jackpot bareng!',fish:'Bungkik',rot:2.2,sx:70,sy:1002,sr:-9},
+ {img:'p3',no:'03',kick:'STRIKE SIANG',cap:'senyumnya bawa pulang 50rb!',fish:'Albino',rot:-2,sx:790,sy:1012,sr:9},
+ {img:'p4',no:'04',kick:'STRIKE MALAM',cap:'bungkik tengah malam!',fish:'Bungkik',rot:2.4,sx:70,sy:1002,sr:-9},
+];
+document.getElementById('root').innerHTML=P.map(p=>`
+<div class="page">
+  <img class="full" src="img/blu26_${p.img}.jpg">
+  <div class="abs top"><div class="l"><img src="img/logo.png"><div class="n">Pemancingan Obara<small>KOLAM CNR • SLEMAN</small></div></div><div class="r">${p.no} <b>/</b> 04<br>DES 2026</div></div>
+  <div class="abs kick">${p.kick}</div>
+  <div class="abs hl"><span class="s">Pecah</span><span class="p">Jackpot!</span></div>
+  <svg class="d" style="left:418px;top:316px" width="1" height="1"><path class="ln" stroke-width="7" d="M0 10 C 110 -2 270 -4 400 6"/><path class="ln" stroke-width="4" d="M50 24 C 170 14 290 14 380 20" opacity=".8"/></svg>
+  ${spark(128,178,30)}${spark(166,128,15,.8)}${spark(948,196,24)}${spark(980,150,12,.75)}
+  <div class="abs back" style="transform:rotate(${-p.rot*1.6}deg)"></div>
+  <div class="abs pol" style="transform:rotate(${p.rot}deg)"><img src="img/pol26_${p.img}.jpg"><div class="cap">${p.cap}</div></div>
+  <div class="abs tape" style="left:118px;top:342px;transform:rotate(-38deg)"></div>
+  <div class="abs tape" style="left:774px;top:342px;transform:rotate(38deg)"></div>
+  <div class="abs stk" style="left:${p.sx}px;top:${p.sy}px;transform:rotate(${p.sr}deg)"><div class="a">JACKPOT</div><div class="b">${p.fish}</div><div class="c">Rp50.000</div></div>
+  ${p.sx>500?spark(1030,980,20)+spark(1000,1250,12,.8):spark(52,980,20)+spark(80,1250,12,.8)}
+  <div class="abs jp"><span class="k">DAFTAR JACKPOT</span><span>10 up 100K <i>•</i> 5 up 50K <i>•</i> Bungkik 50K <i>•</i> Albino 50K <i>•</i> Patin 20K</span></div>
+  <div class="abs inf">Tiket Rp10.000/sesi<i>•</i>Buka tiap hari 06.00–00.00<i>•</i>Jl. Raya Tajem, Kadisoka, Maguwoharjo (samping Bakso Restu)</div>
+  <div class="grain"></div>
+</div>`).join('');
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','600 15px Inter','100px DMS','100px Cav','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script></body></html>

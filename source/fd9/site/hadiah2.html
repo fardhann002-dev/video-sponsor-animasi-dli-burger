@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fun.css">
+<style>
+.page{background:radial-gradient(ellipse 950px 850px at 540px 340px,#4FA8FF 0%,#1F74F0 40%,#0D49C4 72%,#08308A 100%)}
+.rays{position:absolute;left:540px;top:340px;width:2800px;height:2800px;margin:-1400px 0 0 -1400px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.13) 0deg 6deg,rgba(255,255,255,0) 6deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.65) 360px,transparent 1000px);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.65) 360px,transparent 1000px)}
+.halo{position:absolute;left:540px;top:350px;width:1000px;height:520px;margin:-260px 0 0 -500px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.45),rgba(255,240,170,.15) 45%,rgba(255,255,255,0) 70%)}
+.hero{position:absolute;left:66px;width:948px;height:268px;border-radius:34px;background:radial-gradient(ellipse 520px 260px at 20% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),linear-gradient(120deg,#FFE86E 0%,#FFD23F 42%,#FFAA00 100%);border:5px solid #fff;color:#0B2545;padding:30px 36px;box-shadow:0 12px 0 #D98A00,0 26px 50px rgba(4,20,60,.45)}
+.hero .lbl{display:flex;align-items:center;gap:14px;font-weight:800;font-size:38px;letter-spacing:.06em}
+.hero .badge{font-weight:800;font-size:17px;letter-spacing:.14em;background:#E8400F;color:#fff;padding:8px 14px 7px;border-radius:30px;box-shadow:0 3px 0 #A82A05}
+.hero .amt{font-weight:900;font-size:118px;letter-spacing:-.045em;line-height:1;margin-top:14px}
+.hero .amt small{font-size:.38em;letter-spacing:0;margin-right:6px;vertical-align:1.05em;color:#E8400F}
+.hero .note{display:inline-block;margin-top:8px;font-weight:700;font-size:20px;letter-spacing:.04em;opacity:.8}
+.heroclip{position:absolute;left:66px;width:948px;overflow:hidden;border-radius:0 0 34px 34px}
+.grid{position:absolute;left:66px;width:948px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{position:relative;background:#fff;color:#0B2545;border-radius:26px;padding:22px 26px 20px;box-shadow:0 8px 0 #B9CCEB,0 18px 34px rgba(4,20,60,.35);overflow:hidden}
+.card .lbl{display:flex;align-items:center;gap:12px;font-weight:800;font-size:25px;letter-spacing:.1em}
+.card .ic{width:46px;height:46px;border-radius:50%;background:#FFD23F;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 #E5A800}
+.card .ic svg{width:30px;fill:#0B2545}
+.card .amt{font-weight:900;font-size:70px;letter-spacing:-.045em;line-height:1;margin-top:10px}
+.card .amt small{font-size:.4em;letter-spacing:0;margin-right:4px;vertical-align:.95em;color:#E8400F}
+.card .bg{position:absolute;right:-30px;bottom:-26px;width:190px;fill:#E6F0FF;transform:rotate(-10deg)}
+.cta{display:inline-block;background:#FFD23F;color:#0B2545;font-weight:800;font-size:29px;letter-spacing:.04em;padding:14px 34px 13px;border-radius:14px;transform:rotate(-2deg);box-shadow:0 7px 0 #D98A00,0 16px 30px rgba(4,20,60,.35)}
+.cta b{color:#E8400F;font-weight:900}
+.strip{position:absolute;left:0;bottom:0;width:1080px;height:128px;padding-top:24px;text-align:center;white-space:nowrap;background:#0B2545;border-top:6px solid #FFD23F}
+.strip .l1{font-weight:600;font-size:25px;display:flex;justify-content:center;align-items:center;gap:14px}
+.strip .l1 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFD23F}
+.strip .l1 b{color:#FFD23F;font-weight:700}
+.strip .l2{margin-top:10px;font-weight:500;font-size:19px;opacity:.85}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="fish" viewBox="0 0 64 40"><path d="M2 20C12 6 34 3 48 17l13-10-4 13 4 13-13-10C34 37 12 34 2 20z"/><circle cx="13" cy="17" r="2.6" fill="#fff"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></symbol>
+</defs></svg>
+<div class="page">
+  <div class="rays"></div><div class="halo"></div>
+  <!-- confetti -->
+  <i class="conf" style="left:150px;top:206px;width:18px;height:30px;background:#FFD23F;transform:rotate(25deg)"></i>
+  <i class="conf" style="left:210px;top:330px;width:14px;height:14px;border-radius:50%;background:#fff"></i>
+  <i class="conf" style="left:58px;top:420px;width:16px;height:28px;background:#FF6A2B;transform:rotate(-30deg)"></i>
+  <i class="conf" style="left:850px;top:196px;width:16px;height:30px;background:#2EE6D6;transform:rotate(-20deg)"></i>
+  <i class="conf" style="left:1010px;top:330px;width:18px;height:18px;border-radius:50%;background:#FFD23F"></i>
+  <i class="conf" style="left:960px;top:455px;width:14px;height:26px;background:#fff;transform:rotate(40deg)"></i>
+  <i class="conf" style="left:340px;top:186px;width:12px;height:22px;background:#2EE6D6;transform:rotate(60deg)"></i>
+  <i class="conf" style="left:720px;top:176px;width:12px;height:24px;background:#FF6A2B;transform:rotate(-55deg)"></i>
+  <i class="conf" style="left:30px;top:1130px;width:16px;height:28px;background:#FFD23F;transform:rotate(30deg)"></i>
+  <i class="conf" style="left:1036px;top:1150px;width:16px;height:16px;border-radius:50%;background:#2EE6D6"></i>
+  <div class="coin" style="left:30px;top:196px;width:78px;height:78px;font-size:24px;transform:rotate(-18deg)">Rp</div>
+  <div class="coin" style="left:104px;top:448px;width:56px;height:56px;font-size:18px;transform:rotate(14deg) scaleX(.8)">Rp</div>
+  <div class="coin" style="left:972px;top:188px;width:70px;height:70px;font-size:22px;transform:rotate(16deg)">Rp</div>
+  <svg class="spark y" style="left:880px;top:396px;width:40px"><use href="#star"/></svg>
+  <svg class="spark" style="left:250px;top:250px;width:26px"><use href="#star"/></svg>
+  <svg class="spark" style="left:800px;top:300px;width:20px"><use href="#star"/></svg>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">Obara</div><div class="c">Kolam<br>CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <div class="center" style="top:176px"><span class="ribbon" style="font-size:30px">DAFTAR HADIAH</span></div>
+  <div class="t3d" style="top:262px;font-size:178px"><span class="back">JACKPOT</span><span class="mid">JACKPOT</span><span class="front">JACKPOT</span></div>
+  <div class="hero" style="top:520px">
+    <div class="lbl">IKAN 10 UP <span class="badge">HADIAH TERBESAR</span></div>
+    <div class="amt"><small>Rp</small>100.000</div>
+  </div>
+  <div class="heroclip" style="top:440px;height:353px"><img class="stk" src="img/stk_win10.png" style="right:6px;bottom:-4px;height:372px"></div>
+  <div class="grid" style="top:826px">
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><span class="ic"><svg viewBox="0 0 64 40"><use href="#fish"/></svg></span>IKAN 5 UP</div><div class="amt"><small>Rp</small>50.000</div></div>
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><span class="ic"><svg viewBox="0 0 64 40"><use href="#fish"/></svg></span>BUNGKIK</div><div class="amt"><small>Rp</small>50.000</div></div>
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><span class="ic"><svg viewBox="0 0 64 40"><use href="#fish"/></svg></span>ALBINO</div><div class="amt"><small>Rp</small>50.000</div></div>
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><span class="ic"><svg viewBox="0 0 64 40"><use href="#fish"/></svg></span>PATIN</div><div class="amt"><small>Rp</small>20.000</div></div>
+  </div>
+  <div class="center" style="top:1216px"><span class="cta" style="transform:rotate(-1.5deg)">SIANG ATAU MALAM, <b>SAATNYA PECAH JACKPOT!</b></span></div>
+  <div class="strip">
+    <div class="l1"><span>Tiket <b>Rp10.000</b>/sesi</span><i></i><span>Buka tiap hari <b>06.00–00.00</b> WIB</span></div>
+    <div class="l2">Jl. Raya Tajem, Kadisoka, Maguwoharjo, Depok, Sleman (samping Bakso Restu)</div>
+  </div>
+  <div class="grain"></div>
+</div>
+<script>
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','900 100px Pop','italic 500 16px Inter','500 15px Inter','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script>
+</body></html>

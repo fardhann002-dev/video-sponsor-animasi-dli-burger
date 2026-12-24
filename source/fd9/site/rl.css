@@ -1,0 +1,25 @@
+@font-face{font-family:Pop;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(fonts/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:DMS;src:url(fonts/dms.woff2)}
+@font-face{font-family:Cav;src:url(fonts/caveat.woff2)}
+@font-face{font-family:Herr;src:url(fonts/herr.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden}
+:root{--navy:#0B2545;--y:#FFD23F;--cream:#F6EFE2}
+.st{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:Pop}
+.a{position:absolute}.c{left:0;width:1080px;text-align:center}
+[data-i]{visibility:hidden}
+.box{display:inline-block;background:var(--navy);font-weight:600;padding:8px 28px 12px;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.box b{color:var(--y);font-weight:700}
+.sh{text-shadow:0 6px 34px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.45)}
+.br{display:flex;align-items:center;gap:16px}
+.br img{width:74px;height:74px;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.br div{font-weight:700;font-size:29px;line-height:1.08;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.br small{display:block;font-family:Inter;font-weight:600;font-size:18px;letter-spacing:.12em;opacity:.85;margin-top:4px}
+.row{display:flex;align-items:center;gap:22px;font-weight:600;font-size:38px;white-space:nowrap}
+.row svg{width:46px;height:46px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row b{color:var(--y);font-weight:700}

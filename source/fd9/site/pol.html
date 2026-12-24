@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Pop;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:DMS;src:url(fonts/dms.woff2)}
+@font-face{font-family:DMS;font-style:italic;src:url(fonts/dms-i.woff2)}
+@font-face{font-family:Cav;src:url(fonts/caveat.woff2)}
+@font-face{font-family:Herr;src:url(fonts/herr.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+:root{--navy:#0B2545;--y:#FFD23F;--paper:#EFE7D9}
+.page{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--paper);color:var(--navy);font-family:Pop}
+.abs{position:absolute}
+.paper{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .38  0 0 0 .55 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(90,70,40,.18))}
+.top{left:60px;right:60px;top:52px;display:flex;align-items:center;justify-content:space-between}
+.top .l{display:flex;align-items:center;gap:14px}
+.top img{width:62px;height:62px;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.top .n{font-weight:700;font-size:25px;line-height:1.05}
+.top .n small{display:block;font-family:Inter;font-weight:600;font-size:15px;letter-spacing:.12em;opacity:.7;margin-top:3px}
+.top .r{font-family:Inter;font-weight:600;font-size:16px;letter-spacing:.24em;opacity:.75;text-align:right;line-height:1.5}
+.kick{left:0;width:1080px;top:124px;text-align:center;font-family:Inter;font-weight:600;font-size:18px;letter-spacing:.42em;opacity:.75}
+.hl{left:0;width:1080px;top:180px;display:flex;justify-content:center;align-items:flex-end;white-space:nowrap}
+.hl .s{font-family:Herr;font-size:168px;line-height:.62;margin-right:8px;position:relative;z-index:1}
+.hl .p{font-family:DMS;font-size:132px;line-height:1;letter-spacing:-.01em}
+.pol{left:156px;top:352px;width:768px;padding:24px 24px 0;background:#FBFAF6;box-shadow:0 2px 4px rgba(60,45,20,.12),0 22px 46px rgba(60,45,20,.28)}
+.pol img{display:block;width:720px;height:815px}
+.pol .cap{height:104px;display:flex;align-items:center;justify-content:center;font-family:Cav;font-size:56px;line-height:1;color:#16294a}
+.tape{width:190px;height:52px;background:repeating-linear-gradient(90deg,rgba(226,210,166,.82) 0 6px,rgba(236,222,182,.82) 6px 12px);box-shadow:0 2px 6px rgba(60,45,20,.15)}
+.stk{width:220px;height:220px;border-radius:50%;background:var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1;box-shadow:0 12px 26px rgba(60,45,20,.3)}
+.stk:before{content:"";position:absolute;inset:9px;border:2px dashed rgba(11,37,69,.5);border-radius:50%}
+.stk .a{font-family:Inter;font-weight:600;font-size:15px;letter-spacing:.26em}
+.stk .b{font-family:DMS;font-size:46px;margin:6px 0 4px}
+.stk .c{font-weight:800;font-size:31px}
+.jp{left:0;width:1080px;top:1338px;display:flex;justify-content:center;align-items:center;gap:12px;font-weight:600;font-size:21px;white-space:nowrap}
+.jp .k{background:var(--navy);color:var(--y);font-weight:700;font-size:16px;letter-spacing:.16em;padding:5px 12px 4px;border-radius:4px}
+.jp i{font-style:normal;color:#C9A227}
+.inf{left:0;width:1080px;top:1382px;text-align:center;font-family:Inter;font-weight:600;font-size:16.5px;opacity:.78;white-space:nowrap}
+.inf i{font-style:normal;color:#C9A227;margin:0 6px}
+.doodle{stroke:var(--navy);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div id="root"></div>
+<script>
+const P=[
+ {img:'p1',no:'01',kick:'STRIKE SORE',cap:'albino naik pas sunset!',fish:'Albino',rot:-2.4,sx:790,sy:1010,sr:9},
+ {img:'p2',no:'02',kick:'STRIKE SIANG',cap:'strike bareng, jackpot bareng!',fish:'Bungkik',rot:2.2,sx:78,sy:1000,sr:-9},
+ {img:'p3',no:'03',kick:'STRIKE SIANG',cap:'senyumnya bawa pulang 50rb!',fish:'Albino',rot:-2,sx:790,sy:1010,sr:9},
+ {img:'p4',no:'04',kick:'STRIKE MALAM',cap:'bungkik tengah malam!',fish:'Bungkik',rot:2.4,sx:78,sy:1000,sr:-9},
+];
+document.getElementById('root').innerHTML=P.map(p=>`
+<div class="page">
+  <div class="paper"></div><div class="vig"></div>
+  <div class="abs top"><div class="l"><img src="img/logo.png"><div class="n">Pemancingan Obara<small>KOLAM CNR • SLEMAN</small></div></div><div class="r">${p.no} / 04<br>DES 2026</div></div>
+  <div class="abs kick">${p.kick}</div>
+  <div class="abs hl"><span class="s">Pecah</span><span class="p">Jackpot!</span></div>
+  <div class="abs pol" style="transform:rotate(${p.rot}deg)"><img src="img/pol26_${p.img}.jpg"><div class="cap">${p.cap}</div></div>
+  <div class="abs tape" style="left:118px;top:338px;transform:rotate(-38deg)"></div>
+  <div class="abs tape" style="left:774px;top:338px;transform:rotate(38deg)"></div>
+  <div class="abs stk" style="left:${p.sx}px;top:${p.sy}px;transform:rotate(${p.sr}deg)"><div class="a">JACKPOT</div><div class="b">${p.fish}</div><div class="c">Rp50.000</div></div>
+  <div class="abs jp"><span class="k">DAFTAR JACKPOT</span><span>10 up 100K <i>•</i> 5 up 50K <i>•</i> Bungkik 50K <i>•</i> Albino 50K <i>•</i> Patin 20K</span></div>
+  <div class="abs inf">Tiket Rp10.000/sesi<i>•</i>Buka tiap hari 06.00–00.00<i>•</i>Jl. Raya Tajem, Kadisoka, Maguwoharjo (samping Bakso Restu)</div>
+</div>`).join('');
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','600 15px Inter','100px DMS','100px Cav','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script></body></html>

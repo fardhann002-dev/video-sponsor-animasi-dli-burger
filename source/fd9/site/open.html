@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="v2.css">
+<style>
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(fonts/poppins-latin-900-normal.woff2)}
+.bgp{position:absolute;inset:-40px;background:url(img/pond.jpg) center/cover;filter:blur(9px) brightness(.8) saturate(.5)}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,40,.82),rgba(11,37,69,.72) 40%,rgba(4,12,28,.95))}
+.wallglow{position:absolute;left:540px;top:440px;width:1200px;height:760px;margin:-380px 0 0 -600px;border-radius:50%;background:radial-gradient(rgba(255,205,70,.38),rgba(255,190,40,.1) 45%,rgba(255,190,40,0) 70%)}
+.center{position:absolute;left:0;width:1080px;text-align:center}
+.wire{position:absolute;top:0;width:3px;background:linear-gradient(rgba(200,200,200,.15),rgba(220,220,220,.55))}
+.we{position:absolute;left:0;width:1080px;text-align:center;font-family:Herr;color:#fff;font-size:150px;line-height:.6;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+.neon{position:absolute;left:170px;width:740px;height:234px;border-radius:44px;border:7px solid #FFF3C0;
+  box-shadow:0 0 6px #FFE27A,0 0 22px #FFD23F,0 0 60px rgba(255,200,50,.75),inset 0 0 18px rgba(255,210,63,.7),inset 0 0 60px rgba(255,190,40,.25);
+  display:flex;align-items:center;justify-content:center}
+.neon span{font-weight:800;font-size:184px;letter-spacing:.07em;margin-right:-.07em;line-height:1;color:#FFF8DC;
+  text-shadow:0 0 6px #FFE89A,0 0 18px #FFD23F,0 0 42px #FFC21F,0 0 90px rgba(255,180,30,.85)}
+.neon .dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#cfd6e2;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+.days .lbl{font-weight:700;font-size:26px;letter-spacing:.34em;margin-bottom:20px}
+.days .lbl b{color:#FFD23F;font-weight:700}
+.row{display:flex;justify-content:center;gap:14px}
+.d{width:90px;height:90px;border-radius:50%;background:#FFD23F;color:#0B2545;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;letter-spacing:.02em;box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 24px rgba(255,210,63,.35)}
+.hours{position:absolute;left:66px;width:948px;height:154px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1.5px solid rgba(255,255,255,.24);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:26px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.t{display:flex;align-items:center;gap:16px}
+.t svg{width:58px;height:58px}
+.t .n{font-weight:800;font-size:82px;letter-spacing:-.03em;line-height:1}
+.t .n small{display:block;font-weight:600;font-size:18px;letter-spacing:.28em;color:#FFD23F;margin-bottom:6px}
+.dash{width:70px;height:6px;border-radius:3px;background:#FFD23F}
+.wib{font-weight:700;font-size:28px;letter-spacing:.1em;opacity:.85;align-self:flex-end;margin-bottom:32px;margin-left:-10px}
+.chips{display:flex;justify-content:center;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:23px;padding:11px 20px 10px;border-radius:40px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:#FFD23F}
+.chip.y{background:#FFD23F;color:#0B2545;border-color:#FFD23F}
+.chip.y i{background:#0B2545}
+.pol{position:absolute;width:226px;background:#fdfbf5;padding:12px 12px 0;box-shadow:0 18px 40px rgba(0,0,0,.5);border-radius:4px}
+.pol img{display:block;width:202px;height:252px;object-fit:cover}
+.pol span{display:block;font-family:Herr;color:#0B2545;font-size:42px;line-height:1;text-align:center;padding:4px 0 8px}
+.tape{position:absolute;left:50%;top:-14px;width:96px;height:30px;margin-left:-48px;background:rgba(255,226,120,.8);transform:rotate(-4deg)}
+.addr{position:absolute;left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:500;font-size:20px;opacity:.9;white-space:nowrap}
+.addr svg{width:24px;height:24px;fill:#FFD23F}
+</style></head><body>
+<img src="img/pond.jpg" style="display:none">
+<div class="page">
+  <div class="bgp"></div><div class="ov"></div><div class="wallglow"></div>
+  <div class="wire" style="left:336px;height:292px"></div><div class="wire" style="left:741px;height:292px"></div>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">Obara</div><div class="c">Kolam<br>CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <div class="we" style="top:200px;transform:rotate(-5deg)">We are</div>
+  <div class="neon" style="top:290px"><i class="dot" style="left:152px;top:-12px"></i><i class="dot" style="right:152px;top:-12px"></i><span>OPEN</span></div>
+  <div class="center days" style="top:566px">
+    <div class="lbl">SENIN <b>–</b> MINGGU</div>
+    <div class="row"><span class="d">SEN</span><span class="d">SEL</span><span class="d">RAB</span><span class="d">KAM</span><span class="d">JUM</span><span class="d">SAB</span><span class="d">MIN</span></div>
+  </div>
+  <div class="hours" style="top:742px">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#FFD23F"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><div class="n"><small>BUKA</small>06.00</div></div>
+    <div class="dash"></div>
+    <div class="t"><div class="n"><small>TUTUP</small>00.00</div><svg viewBox="0 0 24 24"><path fill="#FFD23F" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></div>
+    <div class="wib">WIB</div>
+  </div>
+  <div class="center chips" style="top:922px">
+    <span class="chip y"><i></i>Tiket Rp10.000/sesi</span><span class="chip"><i></i>Kolam CNR</span><span class="chip"><i></i>Sewa pancing</span><span class="chip"><i></i>Jual umpan</span>
+  </div>
+  <div class="pol" style="left:120px;top:1010px;transform:rotate(-6deg)"><b class="tape"></b><img src="img/pol_cap.jpg"><span>strike malam</span></div>
+  <div class="pol" style="left:427px;top:996px;transform:rotate(2.5deg)"><b class="tape"></b><img src="img/pol_kids.jpg"><span>strike bareng</span></div>
+  <div class="pol" style="left:734px;top:1012px;transform:rotate(-3deg)"><b class="tape"></b><img src="img/pol_alb.jpg"><span>jackpot albino</span></div>
+  <div class="addr" style="top:1378px"><svg viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg>Jl. Raya Tajem, Kadisoka, Maguwoharjo, Depok, Sleman (samping Bakso Restu)</div>
+  <div class="grain"></div>
+</div>
+<script>
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','italic 500 16px Inter','500 15px Inter','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script>
+</body></html>

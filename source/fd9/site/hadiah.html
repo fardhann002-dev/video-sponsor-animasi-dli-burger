@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="v2.css">
+<style>
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(fonts/poppins-latin-900-normal.woff2)}
+.page{background:radial-gradient(ellipse 1100px 900px at 540px 380px,#1b4c8e 0%,#0B2545 52%,#040d1f 100%)}
+.rays{position:absolute;left:540px;top:380px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.09) 0deg 4deg,rgba(255,210,63,0) 4deg 12deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 380px,transparent 950px);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 380px,transparent 950px)}
+.halo{position:absolute;left:540px;top:360px;width:1100px;height:700px;margin:-350px 0 0 -550px;border-radius:50%;background:radial-gradient(rgba(255,214,90,.42),rgba(255,196,50,.12) 45%,rgba(255,196,50,0) 70%)}
+.center{position:absolute;left:0;width:1080px;text-align:center}
+.kick{display:inline-block;font-weight:700;font-size:21px;letter-spacing:.3em;color:#0B2545;background:#FFD23F;padding:8px 18px 7px 24px;border-radius:6px}
+.scr{position:absolute;font-family:Herr;color:#fff;line-height:.6;white-space:nowrap;text-shadow:0 6px 26px rgba(0,0,0,.5)}
+.jack{font-weight:900;font-size:182px;letter-spacing:-.05em;line-height:.85;background:linear-gradient(180deg,#FFF1B0 0%,#FFD23F 45%,#E8A300 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.sub{font-weight:500;font-size:30px;opacity:.92}
+.sub b{color:#FFD23F;font-weight:700}
+.hero{position:absolute;left:66px;width:948px;height:232px;border-radius:30px;overflow:hidden;background:linear-gradient(115deg,#FFE27A 0%,#FFD23F 45%,#F2B200 100%);color:#0B2545;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6);padding:30px 40px}
+.hero .lbl{display:flex;align-items:center;gap:16px;font-weight:800;font-size:34px;letter-spacing:.08em}
+.hero .badge{font-weight:700;font-size:17px;letter-spacing:.16em;background:#0B2545;color:#FFD23F;padding:7px 14px 6px;border-radius:30px}
+.hero .amt{font-weight:900;font-size:124px;letter-spacing:-.045em;line-height:1;margin-top:8px}
+.hero .amt small{font-size:.42em;letter-spacing:0;margin-right:4px;vertical-align:.95em}
+.hero svg{position:absolute;right:-20px;top:28px;width:330px;fill:rgba(11,37,69,.16);transform:rotate(-8deg)}
+.hero .shine{position:absolute;left:-40%;top:0;width:30%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg)}
+.grid{position:absolute;left:66px;width:948px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{position:relative;border-radius:24px;padding:24px 28px 22px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.2);box-shadow:0 14px 36px rgba(0,0,0,.3);overflow:hidden}
+.card .lbl{display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px;letter-spacing:.14em;opacity:.95}
+.card .lbl svg{width:44px;fill:#FFD23F}
+.card .amt{font-weight:800;font-size:68px;letter-spacing:-.04em;line-height:1;margin-top:12px;color:#FFD23F}
+.card .amt small{font-size:.42em;letter-spacing:0;margin-right:3px;vertical-align:.9em;color:#fff}
+.card .bg{position:absolute;right:-26px;bottom:-18px;width:170px;fill:rgba(255,255,255,.05);transform:rotate(-10deg)}
+.cta .a{font-weight:700;font-size:22px;letter-spacing:.32em;opacity:.9}
+.cta .b{font-family:Herr;color:#FFD23F;font-size:112px;line-height:.75;margin-top:6px;text-shadow:0 6px 24px rgba(0,0,0,.4)}
+.strip{position:absolute;left:0;bottom:0;width:1080px;height:122px;padding-top:24px;text-align:center;white-space:nowrap;background:rgba(3,10,24,.85);border-top:5px solid #FFD23F}
+.strip .l1{font-weight:600;font-size:25px;display:flex;justify-content:center;align-items:center;gap:14px}
+.strip .l1 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFD23F}
+.strip .l1 b{color:#FFD23F;font-weight:700}
+.strip .l2{margin-top:10px;font-weight:500;font-size:19px;opacity:.8}
+.spark{position:absolute;fill:#FFD23F;filter:drop-shadow(0 0 10px rgba(255,210,63,.8))}
+.spark.w{fill:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="fish" viewBox="0 0 64 40"><path d="M2 20C12 6 34 3 48 17l13-10-4 13 4 13-13-10C34 37 12 34 2 20z"/><circle cx="13" cy="17" r="2.6" fill="#0B2545"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></symbol>
+</defs></svg>
+<div class="page">
+  <div class="rays"></div><div class="halo"></div>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">Obara</div><div class="c">Kolam<br>CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <svg class="spark" style="left:150px;top:300px;width:34px"><use href="#star"/></svg>
+  <svg class="spark w" style="left:905px;top:250px;width:26px"><use href="#star"/></svg>
+  <svg class="spark" style="left:940px;top:420px;width:40px"><use href="#star"/></svg>
+  <svg class="spark w" style="left:110px;top:445px;width:20px"><use href="#star"/></svg>
+  <div class="center" style="top:318px"><div class="jack">JACKPOT</div></div>
+  <div class="center scr" style="top:236px;font-size:176px;transform:rotate(-5deg)">Hadiah</div>
+  <div class="center sub" style="top:484px">Strike ikannya, <b>bawa pulang hadiahnya!</b></div>
+  <div class="hero" style="top:548px">
+    <div class="shine"></div>
+    <svg viewBox="0 0 64 40"><use href="#fish"/></svg>
+    <div class="lbl">IKAN 10 UP <span class="badge">HADIAH TERBESAR</span></div>
+    <div class="amt"><small>Rp</small>100.000</div>
+  </div>
+  <div class="grid" style="top:802px">
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><svg viewBox="0 0 64 40"><use href="#fish"/></svg>IKAN 5 UP</div><div class="amt"><small>Rp</small>50.000</div></div>
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><svg viewBox="0 0 64 40"><use href="#fish"/></svg>BUNGKIK</div><div class="amt"><small>Rp</small>50.000</div></div>
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><svg viewBox="0 0 64 40"><use href="#fish"/></svg>ALBINO</div><div class="amt"><small>Rp</small>50.000</div></div>
+    <div class="card"><svg class="bg" viewBox="0 0 64 40"><use href="#fish"/></svg><div class="lbl"><svg viewBox="0 0 64 40"><use href="#fish"/></svg>PATIN</div><div class="amt"><small>Rp</small>20.000</div></div>
+  </div>
+  <div class="center cta" style="top:1170px"><div class="a">SIANG ATAU MALAM</div><div class="b">saatnya pecah jackpot!</div></div>
+  <div class="strip">
+    <div class="l1"><span>Tiket <b>Rp10.000</b>/sesi</span><i></i><span>Buka tiap hari <b>06.00–00.00</b> WIB</span></div>
+    <div class="l2">Jl. Raya Tajem, Kadisoka, Maguwoharjo, Depok, Sleman (samping Bakso Restu)</div>
+  </div>
+  <div class="grain"></div>
+</div>
+<script>
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','900 100px Pop','italic 500 16px Inter','500 15px Inter','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script>
+</body></html>

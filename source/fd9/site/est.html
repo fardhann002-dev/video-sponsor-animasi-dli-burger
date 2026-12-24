@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="v2.css">
+<style>
+.shade-b2{position:absolute;left:0;bottom:0;width:1080px;height:560px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.82))}
+.lab{font-weight:500;font-size:19px;letter-spacing:.2em;opacity:.85}
+.prize{position:absolute;left:0;width:1080px;text-align:center}
+.prize .big{display:flex;justify-content:center;align-items:baseline;gap:20px;font-weight:500;font-size:40px;letter-spacing:-.01em;margin-top:12px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.prize .big b{font-weight:600;font-size:86px;letter-spacing:-.045em;color:#FFD23F}
+.prize .k{display:inline-block;background:#FFD23F;color:#0B2545;font-weight:700;font-size:18px;letter-spacing:.16em;padding:6px 14px 5px;border-radius:6px}
+.cols{position:absolute;left:66px;width:948px;display:grid;grid-template-columns:repeat(4,1fr)}
+.cols div{text-align:center;padding:4px 0;border-left:1px solid rgba(255,255,255,.28)}
+.cols div:first-child{border-left:0}
+.cols .l{font-weight:500;font-size:18px;letter-spacing:.18em;opacity:.8}
+.cols .a{font-weight:600;font-size:36px;letter-spacing:-.03em;margin-top:2px}
+.small{position:absolute;left:0;width:1080px;text-align:center;font-weight:500;font-size:19px;opacity:.85;white-space:nowrap}
+.small b{color:#FFD23F;font-weight:600}
+.foot2{position:absolute;left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:14px;font-weight:500;font-size:25px;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.foot2 .k{background:#FFD23F;color:#0B2545;font-weight:700;font-size:20px;letter-spacing:.14em;padding:5px 14px 4px;border-radius:6px;text-shadow:none}
+.foot2 i{font-style:normal;color:#FFD23F;font-size:20px}
+</style></head><body>
+
+<!-- HADIAH JACKPOT -->
+<div class="page">
+  <img class="full" src="img/est_hadiah.jpg">
+  <div class="shade-t"></div><div class="shade-b2"></div>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">Obara</div><div class="c">Kolam<br>CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <div class="title" style="top:196px"><span class="s" style="font-size:186px;margin-right:6px">Hadiah</span><span class="p" style="font-size:120px">Jackpot!</span></div>
+  <div class="boxrow" style="top:352px"><div class="box" style="font-size:38px">Strike ikannya, <b>bawa pulang hadiahnya!</b></div></div>
+  <div class="prize" style="top:1076px">
+    <span class="k">HADIAH TERBESAR</span>
+    <div class="big">Ikan 10 up <b>Rp100.000</b></div>
+  </div>
+  <div class="cols" style="top:1236px">
+    <div><div class="l">5 UP</div><div class="a">Rp50.000</div></div>
+    <div><div class="l">BUNGKIK</div><div class="a">Rp50.000</div></div>
+    <div><div class="l">ALBINO</div><div class="a">Rp50.000</div></div>
+    <div><div class="l">PATIN</div><div class="a">Rp20.000</div></div>
+  </div>
+  <div class="small" style="top:1366px">Tiket <b>Rp10.000</b>/sesi · Buka tiap hari <b>06.00–00.00</b> WIB · Jl. Raya Tajem, Kadisoka</div>
+  <div class="grain"></div>
+</div>
+
+<!-- WE ARE OPEN -->
+<div class="page">
+  <img class="full" src="img/est_open.jpg">
+  <div class="shade-t"></div><div class="shade-b"></div>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">Obara</div><div class="c">Kolam<br>CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <div class="title" style="top:178px"><span class="s" style="font-size:215px;margin-right:30px">We are</span><span class="p" style="font-size:128px">Open!</span></div>
+  <div class="boxrow" style="top:352px"><div class="box" style="font-size:42px">Senin – Minggu <b>06.00–00.00 WIB</b></div></div>
+  <div class="foot2" style="top:1340px"><span class="k">TIKET 10RB/SESI</span>Kolam CNR <i>•</i> Sewa pancing <i>•</i> Jual umpan</div>
+  <div class="small" style="top:1388px;font-size:18px">Jl. Raya Tajem, Kadisoka, Maguwoharjo, Depok, Sleman (samping Bakso Restu)</div>
+  <div class="grain"></div>
+</div>
+<script>
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','italic 500 16px Inter','500 15px Inter','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script>
+</body></html>

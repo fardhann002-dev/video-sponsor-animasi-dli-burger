@@ -1,0 +1,26 @@
+# secrets
+.env*
+*.pem
+*.key
+
+# duplicates of the folders, installed packages, caches
+*.zip
+node_modules/
+__pycache__/
+*.log
+
+# source/: raw customer photos, raw footage (has GPS), downloaded models, intermediates
+source/ref/
+source/models/
+source/fd*/src/
+source/fd*/up/
+source/fd*/mask/
+source/fd*/comp/
+source/fd*/out/
+source/fd*/*.jpg
+source/fd*/*.png
+source/fd9/site/img/alb_c_base.jpg
+source/fd9/site/img/open_scene.jpg
+source/vid/*
+!source/vid/*.sh
+!source/vid/*.py

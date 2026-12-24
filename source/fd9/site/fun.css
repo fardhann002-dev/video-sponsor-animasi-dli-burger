@@ -1,0 +1,30 @@
+@font-face{font-family:Pop;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(fonts/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Herr;src:url(fonts/herr.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.page{position:relative;width:1080px;height:1440px;overflow:hidden;color:#fff;font-family:Pop}
+.brand{position:absolute;left:66px;top:62px;line-height:1;text-shadow:0 2px 12px rgba(4,20,60,.45)}
+.brand .a{font-weight:500;font-size:30px}
+.brand .b{font-weight:700;font-size:46px;margin-top:4px}
+.brand .c{position:absolute;left:196px;top:-30px;font-family:Inter;font-style:italic;font-weight:500;font-size:16px;line-height:1.05}
+.logo{position:absolute;right:66px;top:58px;width:76px;height:76px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 18px rgba(4,20,60,.35)}
+.loc{position:absolute;right:66px;top:142px;font-family:Inter;font-weight:500;font-size:15px;white-space:nowrap;text-shadow:0 2px 8px rgba(4,20,60,.45)}
+.center{position:absolute;left:0;width:1080px;text-align:center}
+/* 3D sticker text */
+.t3d{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.t3d span{display:block}
+.t3d .back{position:absolute;left:0;top:0;width:100%;color:#0B2545;-webkit-text-stroke:22px #0B2545;text-shadow:0 14px 0 #0B2545,0 26px 40px rgba(4,20,60,.45)}
+.t3d .mid{position:absolute;left:0;top:7px;width:100%;color:#F07800}
+.t3d .front{position:relative;background:linear-gradient(180deg,#FFF9B8 0%,#FFE34D 38%,#FFC400 72%,#FFA000 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ribbon{display:inline-block;position:relative;background:linear-gradient(180deg,#FF6A2B,#E8400F);color:#fff;font-weight:800;letter-spacing:.2em;padding:12px 34px 11px 40px;box-shadow:0 8px 0 #A82A05,0 16px 30px rgba(4,20,60,.35);border-radius:6px}
+.coin{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF7C2 0%,#FFDA3A 38%,#F2B100 72%,#D99400 100%);box-shadow:inset 0 0 0 5px rgba(255,236,140,.9),inset 0 -6px 0 rgba(170,110,0,.55),0 10px 20px rgba(4,20,60,.35);display:flex;align-items:center;justify-content:center;font-weight:900;color:#B57600;letter-spacing:-.03em}
+.conf{position:absolute;border-radius:3px}
+.spark{position:absolute;fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
+.spark.y{fill:#FFE34D;filter:drop-shadow(0 0 10px rgba(255,210,63,.9))}
+.stk{position:absolute;filter:drop-shadow(0 14px 22px rgba(4,20,60,.4))}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="strike.css">
+<style>
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-400-normal.woff2)}
+.logo{position:absolute;right:66px;top:58px;width:70px;height:70px;border-radius:50%;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.loc{position:absolute;right:66px;top:135px;font-family:Inter;font-weight:500;font-size:15px;opacity:.85;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.rp .big{font-size:1.5em;font-weight:900;letter-spacing:-.02em;line-height:1}
+</style></head><body>
+<div class="page">
+  <img class="full" src="img/alb_b_base.jpg">
+  <div class="shade-t"></div>
+  <div class="shade-b"></div>
+  <div class="mega" style="top:170px;font-size:252px">ALBINO!</div>
+  <img class="full" src="img/alb_b_cut.png">
+  <div class="script" style="left:46px;top:226px;font-size:196px;transform:rotate(-8deg);text-shadow:0 4px 18px rgba(11,37,69,.7)">Jackpot</div>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">OBARA<i>.</i></div><div class="c">Kolam CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <div class="rp" style="right:54px;top:560px;font-size:30px;transform:rotate(5deg)"><small>BAWA PULANG</small><span class="big">Rp50.000</span></div>
+  <div class="box" style="left:66px;top:1112px;font-size:38px;transform:rotate(-2deg)">Ikan albino naik,</div>
+  <div class="box" style="left:92px;top:1172px;font-size:38px;transform:rotate(-2deg)"><b>jackpot pecah!</b></div>
+  <div class="foot">
+    <div class="l1"><span class="k">JACKPOT</span>Albino <b>50rb</b><i></i>Bungkik <b>50rb</b><i></i>5 up <b>50rb</b><i></i>10 up <b>100rb</b></div>
+    <div class="l2">Tiket 10rb/sesi · Buka tiap hari 06.00–00.00 · Jl. Raya Tajem, Kadisoka (samping Bakso Restu)</div>
+  </div>
+  <div class="grain"></div>
+</div>
+<script>
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','900 100px Pop','500 15px Inter','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script>
+</body></html>

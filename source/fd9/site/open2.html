@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fun.css">
+<style>
+.page{background:linear-gradient(180deg,#0E7BF0 0%,#2C9BFF 22%,#5DBBFF 45%,#9FDCFF 64%,#D9F4FF 74%,#BDEBFF 76%)}
+.sun{position:absolute;left:988px;top:282px;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FFFBE0,#FFE14D 45%,#FFB800 100%);box-shadow:0 0 0 22px rgba(255,236,120,.28),0 0 0 50px rgba(255,236,120,.14),0 0 140px 60px rgba(255,220,90,.55)}
+.sunrays{position:absolute;left:988px;top:282px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0deg 5deg,rgba(255,255,255,0) 5deg 14deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 250px,transparent 700px);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 250px,transparent 700px)}
+.cloud{position:absolute;fill:#fff;filter:drop-shadow(0 10px 18px rgba(20,90,180,.18))}
+.water{position:absolute;left:0;top:1010px;width:1080px;height:430px;background:linear-gradient(180deg,#2FD0E0 0%,#14AFCB 25%,#0B8AB8 60%,#07609A 100%)}
+.shimmer{position:absolute;left:0;width:1080px;height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 40px,rgba(255,255,255,0) 40px 170px);border-radius:4px;filter:blur(2.5px)}
+.wave{position:absolute;left:0;width:1080px}
+.we{position:absolute;left:0;width:1080px;text-align:center;font-family:Herr;color:#0B2545;font-size:132px;line-height:.6;text-shadow:0 3px 0 rgba(255,255,255,.6)}
+.pill{display:inline-block;background:#0B2545;color:#fff;font-weight:800;font-size:25px;letter-spacing:.26em;padding:11px 28px 10px 34px;border-radius:40px;box-shadow:0 6px 0 rgba(4,20,60,.35)}
+.pill b{color:#FFD23F}
+.row{display:flex;justify-content:center;gap:12px}
+.d{width:88px;height:88px;border-radius:50%;background:#fff;color:#0B2545;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:23px;border:5px solid #FFD23F;box-shadow:0 6px 0 #E5A800,0 12px 22px rgba(4,40,100,.25)}
+.hours{position:absolute;left:96px;width:888px;height:140px;border-radius:30px;background:#fff;color:#0B2545;display:flex;align-items:center;justify-content:center;gap:24px;box-shadow:0 9px 0 #0B2545,0 22px 40px rgba(4,40,100,.3)}
+.t{display:flex;align-items:center;gap:14px}
+.t svg{width:60px;height:60px}
+.t .n{font-weight:900;font-size:80px;letter-spacing:-.035em;line-height:1}
+.t .n small{display:block;font-weight:800;font-size:17px;letter-spacing:.28em;color:#E8400F;margin-bottom:4px}
+.dash{width:60px;height:8px;border-radius:4px;background:#FFD23F}
+.wib{font-weight:800;font-size:26px;letter-spacing:.1em;color:#1F74F0;align-self:flex-end;margin-bottom:30px;margin-left:-8px}
+.chips{display:flex;justify-content:center;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:23px;padding:11px 20px 10px;border-radius:40px;background:#0B2545;color:#fff;white-space:nowrap;box-shadow:0 5px 0 rgba(4,20,60,.3)}
+.chip i{width:9px;height:9px;border-radius:50%;background:#FFD23F}
+.chip.y{background:#FFD23F;color:#0B2545;box-shadow:0 5px 0 #E5A800}
+.chip.y i{background:#E8400F}
+.addr{position:absolute;left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:600;font-size:21px;white-space:nowrap;text-shadow:0 2px 8px rgba(4,20,60,.4)}
+.addr svg{width:24px;height:24px;fill:#FFD23F}
+.brand .a,.brand .b{color:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="cloud" viewBox="0 0 200 90"><path d="M40 88c-22 0-38-14-38-32 0-17 14-31 32-31 3 0 6 0 9 1C51 11 67 2 86 2c24 0 44 16 48 37 4-2 9-3 14-3 21 0 38 15 38 33 0 1 0 2 0 3 8 3 12 9 12 16H40z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.9 10.9 12 12-7.1 1.1-11.2 5.5-12 12-.8-6.5-4.9-10.9-12-12 7.1-1.1 11.2-5.5 12-12z"/></symbol>
+</defs></svg>
+<div class="page">
+  <div class="sunrays"></div><div class="sun"></div>
+  <svg class="cloud" style="left:-40px;top:300px;width:250px;opacity:.95"><use href="#cloud"/></svg>
+  <svg class="cloud" style="left:640px;top:178px;width:170px;opacity:.85"><use href="#cloud"/></svg>
+  <svg class="cloud" style="left:860px;top:560px;width:240px;opacity:.9"><use href="#cloud"/></svg>
+  <svg class="cloud" style="left:20px;top:690px;width:150px;opacity:.75"><use href="#cloud"/></svg>
+  <div class="water"></div>
+  <div class="shimmer" style="top:1050px;opacity:.35"></div>
+  <div class="shimmer" style="top:1100px;opacity:.25;background-position:80px 0"></div>
+  <svg class="wave" style="top:996px" viewBox="0 0 1080 40" preserveAspectRatio="none"><path fill="#7FE6F2" d="M0 22c90-14 180-14 270 0s180 14 270 0 180-14 270 0 180 14 270 0v18H0z" opacity=".9"/></svg>
+  <div class="brand"><div class="a">Pemancingan</div><div class="b">Obara</div><div class="c">Kolam<br>CNR</div></div>
+  <img class="logo" src="img/logo.png"><div class="loc">Sleman · Yogyakarta</div>
+  <div class="we" style="top:186px;transform:rotate(-5deg)">We are</div>
+  <div class="t3d" style="top:236px;font-size:236px"><span class="back">OPEN</span><span class="mid">OPEN</span><span class="front">OPEN</span></div>
+  <svg class="spark y" style="left:150px;top:300px;width:40px"><use href="#star"/></svg>
+  <svg class="spark" style="left:110px;top:410px;width:22px"><use href="#star"/></svg>
+  <div class="center" style="top:512px"><span class="pill">SETIAP HARI · <b>SENIN – MINGGU</b></span></div>
+  <div class="center" style="top:584px"><div class="row"><span class="d">SEN</span><span class="d">SEL</span><span class="d">RAB</span><span class="d">KAM</span><span class="d">JUM</span><span class="d">SAB</span><span class="d">MIN</span></div></div>
+  <div class="hours" style="top:704px">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.6" fill="#FFC400"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><div class="n"><small>BUKA</small>06.00</div></div>
+    <div class="dash"></div>
+    <div class="t"><div class="n"><small>TUTUP</small>00.00</div><svg viewBox="0 0 24 24"><path fill="#1F4FC4" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></div>
+    <div class="wib">WIB</div>
+  </div>
+  <div class="center chips" style="top:880px">
+    <span class="chip y"><i></i>Tiket Rp10.000/sesi</span><span class="chip"><i></i>Kolam CNR</span><span class="chip"><i></i>Sewa pancing</span><span class="chip"><i></i>Jual umpan</span>
+  </div>
+  <img class="stk" src="img/stk_cap.png" style="left:22px;top:960px;height:356px">
+  <img class="stk" src="img/stk_kids.png" style="left:370px;top:946px;height:370px">
+  <img class="stk" src="img/stk_alb.png" style="left:766px;top:960px;height:356px">
+  <svg class="wave" style="top:1226px;height:110px" viewBox="0 0 1080 110" preserveAspectRatio="none"><path fill="#36C8DD" d="M0 30c60-18 120-18 180 0s120 18 180 0 120-18 180 0 120 18 180 0 120-18 180 0 120 18 180 0v80H0z"/></svg>
+  <svg class="wave" style="top:1250px;height:190px" viewBox="0 0 1080 190" preserveAspectRatio="none"><path fill="#0C86B6" d="M0 26c72-22 144-22 216 0s144 22 216 0 144-22 216 0 144 22 216 0 144-22 216 0v164H0z"/><path fill="#075E96" d="M0 80c90-16 180-16 270 0s180 16 270 0 180-16 270 0 180 16 270 0v110H0z"/></svg>
+  <div class="addr" style="top:1372px"><svg viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg>Jl. Raya Tajem, Kadisoka, Maguwoharjo, Depok, Sleman (samping Bakso Restu)</div>
+  <div class="grain"></div>
+</div>
+<script>
+window.ready=(async()=>{for(const f of ['500 20px Pop','600 20px Pop','700 20px Pop','800 20px Pop','900 100px Pop','italic 500 16px Inter','500 15px Inter','100px Herr'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));})();
+</script>
+</body></html>
