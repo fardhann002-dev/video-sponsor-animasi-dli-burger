@@ -1,21 +1,25 @@
-"""Video 4 (smooth version): 120 BPM, 60 fps. One dict per clip.
-cut  : move that carries the previous clip into this one (dz octaves, rotation deg, dx, dy in screen widths/heights), D = length in beats, so/si = extra source seconds rushed before/after the cut
-keys : (beat of arrival, source second, slow-motion speed at rest, zoom, rotation, lock point in the picture x y, where it sits on screen x y[, D of the move into this key])"""
+"""Video 4 (calm version): 120 BPM, 60 fps. One dict per clip.
+cut  : gentle move that carries the previous clip into this one (dz octaves, rotation deg, dx, dy in screen widths/heights), D = length in beats, so/si = extra source seconds around the cut
+keys : (beat of arrival, source second, slow-motion speed at rest, zoom, rotation, lock point in the picture x y, where it sits on screen x y[, D of the move into this key])
+TEXT : 3D words (type.js): clip it belongs to, first and last beat, beat whose camera pose it was placed for, screen position; behind = passes behind the person, k = how much of the camera move the word follows"""
 BPM, FPS = 120, 60
-END = 46.5
+END = 66
 SHOTS = [
- dict(clip='4246', cut=dict(dz=-1.3, rot=-16, so=0, si=.5, D=1.6), stab=30, keys=[(1, 21.55, .32, 1.22, -7, .55, .70, .52, .58), (3.5, 23.75, .34, 1.50, 7, .58, .76, .52, .60, 1.4)]),
- dict(clip='6648', cut=dict(dz=1.5, rot=22, so=.35, si=.25), stab=30, ev=.84, keys=[(6, 4.50, .42, 1.72, -5, .44, .655, .50, .58)]),
- dict(clip='6676', cut=dict(dz=-1.5, rot=-14, so=.25, si=.4), stab=7, keys=[(8, 1.0, .8, 1.08, 0, .5, .5, .5, .5), (9, 13.6, .8, 1.25, -5, .31, .62, .46, .57), (10, 24.7, .35, 1.30, 7, .30, .55, .47, .50), (11.5, 36.6, .6, 1.08, 0, .5, .5, .5, .5, 1.4)]),
- dict(clip='4193', cut=dict(dz=.15, rot=6, dx=1.2, so=.3, si=.2), stab=7, keys=[(13, 9.1, .8, 1.10, -2, .5, .5, .5, .5), (14, 1.45, .6, 1.42, 4, .36, .84, .48, .66, 1.3)]),
- dict(clip='6673', cut=dict(dz=-.8, rot=62, so=.1, si=.10), stab=30, lock=.18, keys=[(15, .42, .40, 1.18, -4, .49, .64, .50, .57), (16.5, 1.40, .30, 1.62, 6, .42, .67, .50, .58), (18.5, 4.12, .32, 1.24, -5, .50, .74, .50, .62)]),
- dict(clip='4203', cut=dict(dz=.9, rot=-10, so=.4, si=.10), stab=30, lock=.18, enter=-1, keys=[(20.5, 21.05, .42, 1.10, 0, .55, .50, .52, .50), (22.5, 21.95, .36, 1.48, 6, .60, .56, .52, .54, 1.4), (24.2, 23.0, .42, 1.14, -4, .5, .42, .5, .44)]),
- dict(clip='4218', cut=dict(dz=.2, rot=5, dy=-1.0, so=.2, si=.5), stab=30, keys=[(25.5, 11.22, .30, 1.38, -5, .58, .76, .50, .60)]),
- dict(clip='6675', cut=dict(dz=-1.4, rot=-14, so=.4, si=.4), stab=10, keys=[(28, 5.2, .8, 1.10, 0, .5, .5, .5, .5), (29, 11.3, .6, 1.34, 5, .20, .73, .38, .62)]),
- dict(clip='4194', cut=dict(dz=.92, rot=-8, so=.2, si=.1), stab=30, keys=[(30, .60, .5, 1.22, -7, .52, .80, .50, .60)]),
- dict(clip='6699', cut=dict(dz=-.92, rot=8, so=.1, si=.1), stab=30, g='night', keys=[(31, 2.0, .5, 1.17, 5, .33, .80, .42, .66), (32, 2.5, .5, 1.85, -6, .33, .80, .50, .60)]),
- dict(clip='6702', cut=dict(dz=-.8, rot=6, dx=-.7, so=.1, si=-13, D=1.8), stab=10, g='night', keys=[(33.5, 2.7, .8, 1.08, 0, .5, .5, .5, .5)]),
- dict(clip='6689', cut=dict(dz=.15, rot=-6, dx=-1.2, so=-.3, si=.5), stab=30, g='night', keys=[(35, 8.28, .40, 1.30, 5, .52, .74, .50, .60), (36.5, 11.75, .32, 1.55, -6, .56, .66, .50, .55)]),
- dict(clip='6705', cut=dict(dz=.9, rot=12, so=.4, si=.1), stab=30, g='night', lock=.18, enter=1, keys=[(38.5, 4.25, .45, 1.12, 3, .5, .56, .5, .54), (40, 5.75, .36, 1.44, -6, .5, .56, .5, .54, 1.4), (41.5, 6.70, .40, 1.10, 2, .5, .50, .5, .50)]),
- dict(clip='6704', cut=dict(dz=1.1, rot=10, so=.3, si=5.0, D=1.7), stab=10, g='night', text='name.png', keys=[(43, 30.4, .55, 1.08, 0, .5, .5, .5, .5)]),
+ dict(clip='4246', cut=dict(dz=-.22, rot=-2, si=.1, D=3), stab=30, keys=[(1.5, 23.15, .36, 1.10, -2.5, .54, .72, .53, .67), (6.5, 24.72, .36, 1.28, 2.5, .50, .74, .50, .67, 4)]),
+ dict(clip='6648', cut=dict(dz=.45, rot=4, so=.2, si=.15), stab=30, ev=.84, keys=[(10, 4.47, .38, 1.55, -3, .44, .655, .50, .58)]),
+ dict(clip='6676', cut=dict(dz=-.40, rot=-3, so=.1, si=.5, D=2.8), stab=16, keys=[(13.5, 32.2, .55, 1.16, -2, .42, .62, .48, .58), (18, 37.0, .5, 1.07, 0, .5, .5, .5, .5, 4.3)]),
+ dict(clip='6673', cut=dict(dz=.38, rot=3, so=.3, si=.12), stab=30, keys=[(21.5, .40, .30, 1.10, -2, .49, .64, .50, .62), (25.5, 1.42, .32, 1.46, 3, .42, .67, .50, .58, 2.4), (29, 4.12, .34, 1.18, -2, .50, .74, .50, .66, 3.3)]),
+ dict(clip='4203', cut=dict(dz=.32, rot=-3, so=.2, si=.12), stab=30, keys=[(32, 21.05, .42, 1.08, 0, .55, .50, .52, .50), (35.5, 22.80, .32, 1.16, -2, .5, .42, .5, .42, 2.6)]),
+ dict(clip='4194', cut=dict(dz=-.35, rot=2, so=.2, si=.1), stab=30, keys=[(40, .50, .5, 1.20, -3, .52, .80, .56, .74)]),
+ dict(clip='6699', cut=dict(dz=-0.724, rot=4, so=.1, si=.1, dx=0.151, dy=-0.030, D=2.6), stab=30, g='night', keys=[(43.5, 1.95, .5, 1.28, 3, .33, .80, .46, .74)]),
+ dict(clip='6689', cut=dict(dz=.32, rot=-3, so=.1, si=.4), stab=30, g='night', keys=[(47, 8.25, .42, 1.18, 2, .52, .74, .50, .68), (50.5, 11.75, .32, 1.44, -3, .56, .66, .50, .56, 3.3)]),
+ dict(clip='6705', cut=dict(dz=.32, rot=3, so=.2, si=.12), stab=30, g='night', keys=[(53.5, 4.20, .45, 1.10, 2, .5, .56, .5, .56), (56.5, 5.95, .38, 1.34, -2, .5, .56, .5, .54, 2.8)]),
+ dict(clip='6704', cut=dict(dz=.22, rot=-2, so=.2, si=1.9, D=3), stab=14, g='night', keys=[(60.5, 30.4, .55, 1.06, 0, .5, .5, .5, .5)]),
+]
+TEXT = [
+ dict(id='tebar', clip='4246', a=1.0, b=5.9, ref=2.5, x=715, y=455, k=.3),
+ dict(id='strike', clip='6673', a=20.9, b=24.7, ref=22, x=540, y=610, behind=True),
+ dict(id='jackpot', clip='4203', a=35.3, b=39, ref=36.2, x=520, y=1395),
+ dict(id='hari', clip='4194', clip2='6699', a=39.6, b=46, ref=40.5, x=540, y=470, flip=42.1),
+ dict(id='end', clip='6704', a=59.4, b=99, ref=61, x=540, y=445, k=.3),
 ]

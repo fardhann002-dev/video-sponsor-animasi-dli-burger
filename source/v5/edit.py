@@ -1,8 +1,8 @@
-"""Pendulum speed ramps. Every move (camera, source time) follows the same bell-shaped speed curve, so nothing starts or stops abruptly, and cuts sit exactly where the speed peaks.
+"""Calm speed ramps. Every move (camera, source time) follows the same soft bell-shaped speed curve, so nothing starts or stops abruptly; clips melt into each other in the middle of a move.
 usage: edit.py outDir scale 'a:b' ...   renders frames a..b-1 | edit.py need  lists slow-motion in-betweens | edit.py src  extracts source frames | edit.py stab"""
-import os, sys, subprocess, numpy as np, cv2
+import os, sys, json, subprocess, numpy as np, cv2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + '/v5'); from shots import *
-cv2.setNumThreads(1); BEAT = 60 / BPM; N = round(END * BEAT * FPS); CA = ROOT + '/vid/v5'; HZ = 960; K_BELL = 2.35; DEF_D = 1.25; SHUT = 1.45
+cv2.setNumThreads(1); BEAT = 60 / BPM; N = round(END * BEAT * FPS); CA = ROOT + '/vid/v5'; HZ = 960; K_BELL = 1.55; DEF_D = 2.4; SHUT = 1.25; XF = .42
 def S(u):
     """0..1 with a bell-shaped speed that starts and ends at exactly zero"""
     u = np.clip(u, 0, 1); k = K_BELL; t = np.tanh(k); q = 1 / np.cosh(k) ** 2; return ((np.tanh(k * (2 * u - 1)) + t) / (2 * k) - u * q) / (t / k - q)
@@ -20,10 +20,9 @@ class Clip:
         v = mix(2) * (1 if k[-1][1] >= k[0][1] else 1); base = np.cumsum(v) / HZ; at = lambda b: np.interp(b, g, base); s.src = k[0][1] + base - at(k[0][0]) + sum((q[1] - p[1] - at(q[0]) + at(p[0])) * m for p, q, m in zip(k, k[1:], mv))
         s.src = s.src - s.cin['si'] * (1 - s.Si) + s.cout['so'] * s.So if nx else s.src - s.cin['si'] * (1 - s.Si)
         for q in k: q[3], q[7], q[8] = pose(*q[3:9])
-        z = lambda c: np.log2(np.array([q[c] for q in k])); L = z(3); s.z = L[0] + 0 * g + sum((L[j + 1] - L[j]) * m for j, m in enumerate(mv)) + .045 * (g - k[0][0]) * BEAT
+        z = lambda c: np.log2(np.array([q[c] for q in k])); L = z(3); s.z = L[0] + 0 * g + sum((L[j + 1] - L[j]) * m for j, m in enumerate(mv)) + .030 * (g - k[0][0]) * BEAT
         s.rot, s.ax, s.ay, s.sx, s.sy = (mix(c) for c in (4, 5, 6, 7, 8)); c = s.cin; o = s.cout or dict(dz=0, rot=0, dx=0, dy=0)
-        s.D = {n: -c[n] * (1 - s.Si) + o[n] * s.So for n in ('dz', 'rot', 'dx', 'dy')}; s.ent = None
-        if 'enter' in s.d: s.ent = s.d['enter'] * 1.2 * (1 - S((g - (k[0][0] - 1.35)) / 1.15)); s.a_sub = k[0][0] - 1.35
+        s.D = {n: -c[n] * (1 - s.Si) + o[n] * s.So for n in ('dz', 'rot', 'dx', 'dy')}
         p = f'{CA}/stab/{s.name}.npz'; s.fps = 30.
         if os.path.exists(p):
             q = np.load(p); s.t0 = float(q['t0']); s.fps = float(q['fps']); s.n = int(q['n']); fr = np.arange(np.floor(g[0] * BEAT * FPS), g[-1] * BEAT * FPS); si = np.interp(fr / FPS / BEAT, g, s.src) * s.fps; P = np.stack([np.interp(si, q['idx'], q['path'][:, j]) for j in range(3)], 1); sg = s.d['stab']; r = int(sg * 3); w = np.exp(-.5 * (np.arange(-r, r + 1) / sg) ** 2); w /= w.sum()
@@ -81,10 +80,6 @@ def mask(name, i):
     return np.clip((cv2.resize(cv2.imread(p, 0), (1080, 1920)).astype(np.float32) / 255 - .35) / .4, 0, 1)
 def soft_mask(name, x):
     i = int(np.floor(x)); f = x - i; return mask(name, i) * (1 - f) + mask(name, i + 1) * f if .02 < f else mask(name, i)
-def clean_bg(im, m):
-    H, W = m.shape; k = 8; d = cv2.dilate(m, np.ones((25, 25))); w = cv2.resize(1 - d, (W // k, H // k), interpolation=cv2.INTER_AREA)[..., None]; s = cv2.resize(im, (W // k, H // k), interpolation=cv2.INTER_AREA).astype(np.float32); num = s * w; den = w.copy(); out = s * w; have = w.copy()
-    for sg in (3, 8, 20, 50): a = cv2.GaussianBlur(num, (0, 0), sg); b = cv2.GaussianBlur(den, (0, 0), sg)[..., None] + 1e-5; need = np.clip(1 - have, 0, 1); out += need * a / b * np.clip(b * 8, 0, 1); have += need * np.clip(b * 8, 0, 1)
-    f = cv2.resize(out / np.maximum(have, 1e-3), (W, H)); e = cv2.GaussianBlur(d, (0, 0), 6)[..., None]; return np.clip(im * (1 - e) + f * e, 0, 255).astype(np.uint8)
 _g = {}
 def grade(x, kind, seed):
     H, W = x.shape[:2]
@@ -98,49 +93,55 @@ def grade(x, kind, seed):
     sh = np.clip(1 - Y2 * 1.8, 0, 1) ** 1.2; hi = np.clip((Y2 - .5) / .5, 0, 1); b = b + sh * .050 - hi * .030; g = g + sh * .030; r = r - sh * .018 + hi * .020; x = np.concatenate([b, g, r], 2)
     s = cv2.resize(x, (W // 8, H // 8), interpolation=cv2.INTER_AREA); glow = cv2.GaussianBlur(np.clip(s - .70, 0, 1), (0, 0), W / 100); x = x + cv2.resize(glow, (W, H)) * np.array([.28, .34, .44], np.float32)
     q = np.random.default_rng(seed).integers(0, 64, 2); return np.clip(x * _g['v'] + _g['n'][q[0]:q[0] + H, q[1]:q[1] + W] * .007, 0, 1)
-def stamp(im, name, a):
-    if name not in _g: _g[name] = cv2.imread(f'{ROOT}/v5/{name}', cv2.IMREAD_UNCHANGED).astype(np.float32)
-    t = _g[name]; k = t[..., 3:] / 255 * a; return (im * (1 - k) + t[..., :3] * k).astype(np.uint8)
 CR = np.array([[0, 1080, 0, 1080, 540], [0, 0, 1920, 1920, 960], [1] * 5], np.float64)
 def moved(c, b0, b1): return np.abs((c.at(b0)[1] - c.at(b1)[1]) @ CR).max(), abs(c.at(b0)[0] - c.at(b1)[0]) * c.fps
 def view(M, S_): Q = M.copy(); Q *= S_; return Q.astype(np.float32)
-def frame(f, S_, fine):
-    W, H = round(1080 * S_), round(1920 * S_); fb = 1 / (BEAT * FPS); b = (f + .5) * fb; c = on(b); lo, hi = b - SHUT / 2 * fb, b + SHUT / 2 * fb; lo = max(lo, c.a) if c.i else max(lo, 0); hi = min(hi, c.b) if c.i + 1 < len(CL) else min(hi, END); disp, ds = moved(c, lo, hi)
-    lk = c.d.get('lock'); locked = bool(lk) and abs(np.interp(b, c.t, c.Si) - 1) > .002; K = int(np.clip(disp * S_ / 5, 1, 26)); M_ = 1 if ds < .55 else int(np.clip(np.ceil(ds * 2.2), 2, 14)); K = max(K, M_) if M_ > 1 else K
-    bt = lo + (hi - lo) * (np.arange(K) + .5) / K; acc = np.zeros((H, W, 3), np.float32); last = c.n - 1.01 if c.cor is not None else 1e9; fg = None; prev = None; L = None; ta = None
-    if 'text' in c.d: ta = lambda q: float(np.clip((q - c.k[0][0] + .55) / 1.0, 0, 1)) ** 1.5
+def expose(c, b, S_, fine):
+    """one clip at one moment, in linear light, averaged over the open shutter"""
+    W, H = round(1080 * S_), round(1920 * S_); fb = 1 / (BEAT * FPS); lo, hi = b - SHUT / 2 * fb, b + SHUT / 2 * fb; disp, ds = moved(c, lo, hi); K = int(np.clip(disp * S_ / 4, 1, 22)); M_ = 1 if ds < .55 else int(np.clip(np.ceil(ds * 2.2), 2, 14)); K = max(K, M_) if M_ > 1 else K
+    bt = lo + (hi - lo) * (np.arange(K) + .5) / K; acc = np.zeros((H, W, 3), np.float32); last = c.n - 1.01; prev = None
     for j, q in enumerate(bt):
         g = int(j * M_ / K); qs = lo + (hi - lo) * (g + .5) / M_
-        if g != prev:
-            x = float(np.clip(c.at(qs)[0] * c.fps, 0, last)); im = slow(c.name, x, fine) if M_ == 1 else (pic(c.name, int(round(x))) if ds > 9 else mid(c.name, int(x), x - int(x)))
-            if ta: im = stamp(im, c.d['text'], ta(qs))
-            if locked: m = soft_mask(c.name, x); FL = cv2.LUT(im, LIN) * m[..., None]; im = clean_bg(im, m)
-            L = cv2.LUT(im, LIN); prev = g
-        M = c.at(q)[1]; acc += cv2.warpAffine(L, view(M, S_), (W, H), flags=cv2.INTER_CUBIC if K == 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-        if locked: fg = sub(c, q, FL, m, S_, W, H, fg)
-    acc /= K
-    if locked: a = fg[1][..., None] / K; acc = acc * (1 - a) + fg[0] / K
-    nx = CL[c.i + 1] if c.i + 1 < len(CL) else None; kind = c.d.get('g', 'day')
-    if nx and nx.ent is not None and b > nx.a_sub:                      # next person slides in over the old scene
-        fg = None; n = 12; x = float(np.clip(nx.at(b)[0] * nx.fps, 0, nx.n - 1.01)); im = slow(nx.name, x, fine); m = soft_mask(nx.name, x); FL = cv2.LUT(im, LIN) * m[..., None]
-        for q in b + (np.arange(n) + .5 - n / 2) / n * SHUT * fb: fg = sub(nx, q, FL, m, S_, W, H, fg)
-        a = fg[1][..., None] / n; acc = acc * (1 - a) + fg[0] / n
-    x = np.power(np.clip(acc, 0, 1), 1 / 2.2) * c.d.get('ev', 1); return (grade(x.astype(np.float32), kind, f) * 255 + .5).astype(np.uint8), K, M_
-def sub(c, q, FL, m, S_, W, H, fg):
-    M = c.at(q, c.d['lock'])[1]
-    if c.ent is not None: M[0, 2] += float(np.interp(q, c.t, c.ent)) * 1080
-    A = view(M, S_); a, b = cv2.warpAffine(FL, A, (W, H), flags=cv2.INTER_LINEAR), cv2.warpAffine(m, A, (W, H), flags=cv2.INTER_LINEAR); return [a, b] if fg is None else [fg[0] + a, fg[1] + b]
+        if g != prev: x = float(np.clip(c.at(qs)[0] * c.fps, 0, last)); im = slow(c.name, x, fine) if M_ == 1 else (pic(c.name, int(round(x))) if ds > 9 else mid(c.name, int(x), x - int(x))); L = cv2.LUT(im, LIN); prev = g
+        acc += cv2.warpAffine(L, view(c.at(q)[1], S_), (W, H), flags=cv2.INTER_CUBIC if K == 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    return np.power(np.clip(acc / K, 0, 1), 1 / 2.2) * c.d.get('ev', 1)
+def words(f):
+    """3D words on screen in frame f, carried along by the camera of the clip they belong to"""
+    b = (f + .5) / (BEAT * FPS); L = []
+    for t in TEXT:
+        if not t['a'] <= b < t['b']: continue
+        c = next(k for k in CL if k.name == t['clip']); it = dict(id=t['id'], t=(b - t['a']) * BEAT, q=(t['b'] - b) * BEAT, x=t['x'], y=t['y'], s=1., r=0.)
+        if 'clip2' in t: it['flip'] = (b - t['flip']) * BEAT                      # day turns into night: stays put, only the letters roll over
+        else:
+            A, B = (np.vstack([c.at(q)[1], [0, 0, 1]]) for q in (min(b, c.b + .4), t['ref'])); R = A @ np.linalg.inv(B); z = np.hypot(R[0, 0], R[1, 0]); x, y = (R @ [t['x'], t['y'], 1])[:2]; k = t.get('k', .55); it.update(x=t['x'] + (x - t['x']) * k, y=t['y'] + (y - t['y']) * k, s=float(z ** k), r=float(np.arctan2(R[1, 0], R[0, 0]) * k))
+        L.append(({k: round(v, 5) if isinstance(v, float) else v for k, v in it.items()}, t))
+    return L
+def lay(x, f, S_):
+    """puts the rendered 3D words (type_shoot.js) into the picture, with a soft shadow, behind the person where asked"""
+    p = f'{ROOT}/vid/v6/type/{f:05d}.png'; W_ = words(f)
+    if not W_ or not os.path.exists(p): return x
+    H, W = x.shape[:2]; t = cv2.resize(cv2.imread(p, -1), (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; a = t[..., 3:]; b = (f + .5) / (BEAT * FPS)
+    if any(q['behind'] for _, q in W_ if 'behind' in q): c = next(k for k in CL if k.name == W_[0][1]['clip']); s_, M = c.at(b); m = cv2.warpAffine(soft_mask(c.name, float(np.clip(s_ * c.fps, 0, c.n - 1.01))), view(M, S_), (W, H), flags=cv2.INTER_LINEAR); a = a * (1 - cv2.GaussianBlur(m, (0, 0), 1.2 * S_ + .3))[..., None]
+    sh = cv2.warpAffine(a[..., 0], np.float32([[1, 0, 12 * S_], [0, 1, 26 * S_]]), (W, H)); sh = .30 * cv2.GaussianBlur(sh, (0, 0), 34 * S_) + .28 * cv2.GaussianBlur(sh, (0, 0), 9 * S_); return x * (1 - sh[..., None]) * (1 - a) + t[..., :3] * a
+def frame(f, S_, fine):
+    b = (f + .5) / (BEAT * FPS); c = on(b); o = None
+    if c.i and b - c.a < XF: o, k = CL[c.i - 1], .5 + (b - c.a) / XF / 2
+    elif c.i + 1 < len(CL) and c.b - b < XF: o, k = CL[c.i + 1], .5 + (c.b - b) / XF / 2
+    x = grade(expose(c, b, S_, fine).astype(np.float32), c.d.get('g', 'day'), f)
+    if o is not None: k = k * k * (3 - 2 * k); x = x * k + grade(expose(o, b, S_, fine).astype(np.float32), o.d.get('g', 'day'), f) * (1 - k)
+    return (np.clip(lay(x, f, S_), 0, 1) * 255 + .5).astype(np.uint8)
 def ranges():
     """source frames used per clip"""
     R = {}
     for c in CL:
-        a = min(c.a, getattr(c, 'a_sub', c.a)) - .05; x = c.src[(c.t >= a) & (c.t <= c.b + .05)]; lo, hi = R.get(c.name, (1e9, -1)); R[c.name] = min(lo, x.min()), max(hi, x.max())
+        x = c.src[(c.t >= c.a - XF - .05) & (c.t <= c.b + XF + .05)]; lo, hi = R.get(c.name, (1e9, -1)); R[c.name] = min(lo, x.min()), max(hi, x.max())
     return R
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'info':
         print('frames', N, 'seconds', N / FPS)
         for c in CL: print(c.name, 'beats %.2f-%.2f' % (c.a, c.b), 'src %.2f..%.2f' % ranges()[c.name], 'zoom', [tuple(round(float(q[j]), 2) for j in (3, 7, 8)) for q in c.k])
+    elif mode == 'type': J = {f'{f:05d}': [w for w, _ in words(f)] for f in range(N)}; json.dump({k: v for k, v in J.items() if v}, open(sys.argv[2], 'w')); print(sum(map(bool, J.values())), 'frames with words')
     elif mode == 'src':
         for n, (a, b) in ranges().items():
             if len(sys.argv) > 2 and n not in sys.argv[2].split(','): continue
@@ -155,9 +156,9 @@ if __name__ == '__main__':
     elif mode == 'need':
         fb = 1 / (BEAT * FPS); L = {}
         for f in range(N):
-            b = (f + .5) * fb; c = on(b); q = [c] + ([CL[c.i + 1]] if c.i + 1 < len(CL) and CL[c.i + 1].ent is not None and b > CL[c.i + 1].a_sub else [])
-            for e, k in enumerate(q):
-                if e == 0 and moved(c, b - SHUT / 2 * fb, b + SHUT / 2 * fb)[1] >= .55: continue
+            b = (f + .5) * fb; c = on(b); q = [c] + ([CL[c.i - 1]] if c.i and b - c.a < XF else []) + ([CL[c.i + 1]] if c.i + 1 < len(CL) and c.b - b < XF else [])
+            for k in q:
+                if moved(k, b - SHUT / 2 * fb, b + SHUT / 2 * fb)[1] >= .55: continue
                 x = float(np.clip(k.at(b)[0] * k.fps, 0, k.n - 1.01)); i = int(np.floor(x)); r = int(round((x - i) * 16))
                 if 0 < r < 16: L[(k.name, i, r)] = 1
         print('\n'.join('%s %d %d' % k for k in L))
@@ -167,4 +168,4 @@ if __name__ == '__main__':
             a, b = map(int, r.split(':'))
             for f in range(a, min(b, N)):
                 if fine and os.path.exists(f'{out}/{f:05d}.jpg') and '--new' not in sys.argv: continue
-                im, K, M_ = frame(f, S_, fine); cv2.imwrite(f'{out}/{f:05d}.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 95])
+                cv2.imwrite(f'{out}/{f:05d}.jpg', frame(f, S_, fine), [cv2.IMWRITE_JPEG_QUALITY, 95])
