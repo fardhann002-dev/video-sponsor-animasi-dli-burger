@@ -1,12 +1,11 @@
 # Jadwal mingguan (Notion)
 
 - `plan.json`: the seven posts (day, hour, hook, shots, caption). `[ISI ...]` marks facts that are still missing.
-- `deco.html`, `deco.js`: draw the headers and the frog strip (original artwork, Mystery Quest font, OFL). `node deco.js out/`
-- `gif.py`: turns `out/f/*.png` into the moving strip. `python3 gif.py out/f strip_kolam.gif`
+- `ikan.html`, `ikan.js`: draw the pond fish (albino, bungkik, bawal, patin) and everything made with them: banner, icon, section bars, stamps with the jackpot amounts, category cards, and `kolam_ikan_obara.html`, a one-file pond for a Notion HTML block (WIB clock, day and night, click the water to feed, click a fish for its jackpot).
+- `gif.py`: turns a folder of frames into a looping GIF. `python3 gif.py out/bar_kolam bar_kolam.gif 100`
+- Original artwork. Font: Cherry Bomb One (OFL).
 
-Film stills used on the Notion page are linked from ghibli.jp and are not stored here.
+    node ikan.js out/
+    ffmpeg -framerate 12 -i out/banner_ikan/%02d.png -vf "split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 banner_ikan.gif
 
-`node kolam.js outDir` draws the moving pond: banner frames, moving headers, the hopping icon, and `kolam_kodok_obara.html`, a one-file pond for a Notion HTML block (WIB clock, day and night, click the water to feed the fish).
-Headers and icon become GIFs with `gif.py`; the banner GIF is made with ffmpeg:
-
-    ffmpeg -framerate 11.5 -i banner/%02d.png -vf "split[a][b];[a]palettegen=max_colors=200:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 banner_kolam.gif
+Film clips used on the private Notion page are not stored here.
