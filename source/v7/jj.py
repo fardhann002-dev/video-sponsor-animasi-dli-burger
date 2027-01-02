@@ -105,7 +105,7 @@ def words(x, t, S_):
     Hh, W = x.shape[:2]; lay = np.zeros((Hh, W, 4), np.float32); on = False
     for w in E.WORDS:
         if not T(w['keys'][0][0]) <= t < T(w['out']) + .12: continue
-        on = True; out = np.clip((t - T(w['out'])) / .12, 0, 1); K = 5; acc = np.zeros((Hh, W, 4), np.float32); im = word(w['id'])
+        on = True; out = np.clip((t - T(w['out'])) / .12, 0, 1); A, B = (wstate(w, t + q * .7 / FPS)[0] for q in (-.4, .6)); K = int(np.clip((np.hypot(*(A - B)[:2]) + abs(A - B)[2] * 540) * S_ / 2, 5, 64)); acc = np.zeros((Hh, W, 4), np.float32); im = word(w['id'])
         for j in range(K):
             tj = t + (j / K - .4) * .7 / FPS; (X, Y, s), a = wstate(w, tj); a = max(a, 0); e = env(tj, 8.); slam = 0 if w.get('still') else np.exp(-17 * a); k = s * (1 + 1.5 * slam) * (1 + .11 * e.sum()) * (1 + .9 * np.clip((tj - T(w['out'])) / .12, 0, 1) ** 2); r = np.deg2rad(2.2 * (e * SG).sum() * w.get('d', 1) + w.get('r', 0) + 7 * slam); c_, s_ = k * S_ * np.cos(r), k * S_ * np.sin(r); acc += cv2.warpAffine(im, np.float32([[c_, -s_, X * S_ - c_ * 540 + s_ * 960], [s_, c_, Y * S_ - s_ * 540 - c_ * 960]]), (W, Hh), flags=cv2.INTER_LINEAR if k * S_ > .6 else cv2.INTER_AREA)
         acc *= (1 - out) * (1 if w.get('still') else min(a / .05, 1)) / K; lay = lay * (1 - acc[..., 3:]) + acc
