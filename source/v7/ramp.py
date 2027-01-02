@@ -64,7 +64,7 @@ def slow(name, x, fine):
     """picture at fractional frame x; fine: AI in-between if it was prepared"""
     i = int(np.floor(x)); q = int(round((x - i) * 16)); i, q = (i + 1, 0) if q == 16 else (i, q)
     if q == 0: return pic(name, i)
-    p = f'{CA}/ai/{name}_{i:05d}_{q:02d}.jpg'
+    p = f'{CA}/ai2/{name}_{i:05d}_{q:02d}.jpg'
     if fine and os.path.exists(p): return cv2.imread(p)
     return mid(name, i, x - np.floor(x)) if not fine else mid(name, i, q / 16)
 LIN = ((np.arange(256) / 255.) ** 2.2).astype(np.float32)

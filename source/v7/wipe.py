@@ -58,7 +58,7 @@ def pic(n, i, q, fine):
     k = (n, i, q)
     if k not in _c:
         if len(_c) > 12: _c.clear()
-        im = cv2.imread(f'{R}/src/{n}/{i:05d}.jpg' if q == 0 else f'{R}/ai/{n}_{i:05d}_{q:02d}.jpg'); assert im is not None, k; _c[k] = im
+        im = cv2.imread(f'{R}/src/{n}/{i:05d}.jpg' if q == 0 else f'{R}/ai2/{n}_{i:05d}_{q:02d}.jpg'); assert im is not None, k; _c[k] = im
     return _c[k]
 def words(t):
     """3D words: SIANG and MALAM stay in the middle of their own side of the line and slide away with it"""
