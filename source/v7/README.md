@@ -1,5 +1,13 @@
 # Videos 5 and 6: "Siang atau Malam" and "Narik Ikan" (60 fps, timed to a song)
 
+**The posted versions are the beat edits** (`jj.py`); the calm versions further down came first and were too slow for the songs.
+
+Beat edit ("jedag-jedug"):
+- `hits.py song48k.wav bpm firstBeat seconds out.json` finds every bass hit in the song
+- `cutsA.py` (video 5) and `cutsB.py` (video 6) are the edit lists: which clip on which beat, speed, zoom, cut, words, voices
+- `jj.py` renders them: on every hit the camera punches in and the footage speeds up, between hits it floats; cuts are .2 s whips, zooms and spins that land on the beat. Nothing flashes white
+- `soundjj.py out.wav [song.wav]` mixes the sound, `bash alljj.sh` renders both videos (resumes where it stopped); the covers come from `cover.py`
+
 Run inside `source/v7`. Raw footage is not in the repo (it holds GPS data); put it in `source/vid/dl2/`. Needs `source/models/rife422l.onnx`, three.js (`export THREE=path/to/node_modules/three`) and Playwright (`NODE_PATH`).
 
 Shared: `src.py` (extracts frames), `ai.py` / `ai.sh` (AI slow motion), `look.py` (colour: warm day, blue night), `snd.py` (sound tools), `type.sh` (3D words from `../v5/type.js`), `cover.py`, `finish.sh`, `all.sh` (everything in the background).
