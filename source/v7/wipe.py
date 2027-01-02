@@ -4,10 +4,13 @@ import os, sys, json, numpy as np, cv2
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/vid/a7'; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from look import S, grade, tint, badge
 cv2.setNumThreads(1); FPS, END, OUT = 60, 27.6, 1.08; N = round(END * FPS)
 # the line: (start, end, place to go). 0 = left edge, 1 = right edge. Left of it is day, right of it is night
-LINE = [(1.5, 3.2, OUT), (3.9, 5.7, 1 - OUT), (6.6, 8.3, OUT), (9.0, 10.8, 1 - OUT), (11.6, 13.3, OUT), (14.2, 16.0, 1 - OUT), (17.0, 18.7, OUT), (19.4, 21.2, 1 - OUT), (21.8, 23.5, .5)]
-# side: (from, to, scene, which picture, first source frame, sixteenths of a source frame per video frame)
-DAY = [(0, 6.6, 'park', 'day', 8, 2), (6.6, 11.6, 'warung', 'day', 342, 2), (11.6, 17.0, 'strike', 'day', 41, 2.5), (17.0, 21.5, 'pond', 'day', 100, 2), (21.5, END, 'pond', 'day', 92, 2)]
-NIGHT = [(0, 9.0, 'park', 'night', 10, 2), (9.0, 14.2, 'warung', 'night', 262, 2), (14.2, 19.4, 'strike', 'night', 93, 3), (19.4, END, 'pond', 'night', 369, 2)]
+# timing follows the song (117 BPM, first beat at .349 s, the beat drops on beat 8): the line crosses the middle exactly on these beats
+BT = lambda n: .349 + n * 60 / 117.005
+LINE = [(BT(n) - d / 2, BT(n) + d / 2, to) for n, d, to in ((4, 1.7, OUT), (8, 1.8, 1 - OUT), (14, 1.7, OUT), (18, 1.8, 1 - OUT), (24, 1.7, OUT), (28, 1.8, 1 - OUT), (34, 1.7, OUT), (38, 1.8, 1 - OUT), (44, 1.7, .5))]
+_a = [int(x[0] * FPS) / FPS for x in LINE]
+# side: (from, to, scene, which picture, first source frame, sixteenths of a source frame per video frame). A side changes place while it is hidden
+DAY = [(0, _a[2], 'park', 'day', 8, 2), (_a[2], _a[4], 'warung', 'day', 342, 2), (_a[4], _a[6], 'strike', 'day', 41, 2.5), (_a[6], _a[8] - .3, 'pond', 'day', 100, 2), (_a[8] - .3, END, 'pond', 'day', 92, 2)]
+NIGHT = [(0, _a[3], 'park', 'night', 10, 2), (_a[3], _a[5], 'warung', 'night', 262, 2), (_a[5], _a[7], 'strike', 'night', 93, 3), (_a[7], END, 'pond', 'night', 369, 2)]
 # camera: (zoom at start, zoom at end, wanted centre x y in the shared picture, seconds it covers)
 CAM = dict(park=(1.17, 1.25, 560, 1060, 0, 9.0), warung=(1.19, 1.27, 510, 1090, 6.6, 14.2), pond=(1.12, 1.22, 545, 990, 17.0, END), strikeday=(1.06, 1.20, 560, 1010, 11.6, 16.5), strikenight=(1.06, 1.20, 560, 1060, 14.2, 19.4))
 REG = {k: dict(np.load(f'{R}/reg/{k}.npz')) for k in ('park', 'warung', 'pond', 'strike')}
@@ -62,16 +65,16 @@ def words(t):
     p = min(max(line(t), 0), 1); W = []; sz = lambda a, m: .53 + (m - .53) * np.clip((a - .5) / .5, 0, 1); ex = 620 * (p - .5)
     if t < 6.5: W += [dict(id='siang', t=t + 1.05, q=9, x=p * 540 + min(ex, 0), y=560, s=sz(p, 1.12)), dict(id='malam', t=t + 1.05, q=6.5 - t, x=540 + p * 540 + max(ex, 0), y=560, s=sz(1 - p, .98))]
     if t < 2.1: W += [dict(id='tim', t=t + 1.05, q=2.1 - t, x=540, y=372, s=1.)]
-    if t > 23: W += [dict(id='siang', t=t - 23.0, q=9, x=270, y=560, s=.53), dict(id='malam', t=t - 23.2, q=9, x=810, y=560, s=.53), dict(id='tim', t=t - 23.6, q=9, x=540, y=372, s=1.), dict(id='vote', t=t - 24.6, q=9, x=540, y=1560, s=1.)]
+    if t > 23.25: W += [dict(id='siang', t=t - 23.25, q=9, x=270, y=560, s=.53), dict(id='malam', t=t - 23.45, q=9, x=810, y=560, s=.53), dict(id='tim', t=t - 23.85, q=9, x=540, y=372, s=1.), dict(id='vote', t=t - 24.85, q=9, x=540, y=1560, s=1.)]
     return [{a: round(float(b), 4) if a != 'id' else b for a, b in it.items()} for it in W if it['t'] > 0 and -320 * it['s'] * 1.6 < it['x'] < 1080 + 320 * it['s'] * 1.6]
 _i = []
-def handle(x, px, S_, y=1180):
+def handle(x, px, S_, t=0., y=1180):
     """the white line with its sun/moon button"""
     H, W = x.shape[:2]; X = px * W
     if not -80 * S_ < X < W + 80 * S_: return x
     d = np.abs(np.arange(W) + .5 - X) / S_; x = x * (1 - .30 * np.exp(-(d / 26) ** 2))[None, :, None]; a = np.clip(4.2 - d, 0, 1)[None, :, None]; x = x * (1 - a) + a
     if not _i: _i.append(cv2.imread(os.path.dirname(os.path.abspath(__file__)) + '/knob.png', -1).astype(np.float32) / 255)
-    k = _i[0]; s = 190 * S_ / k.shape[1]; M = np.float32([[s, 0, X - k.shape[1] * s / 2], [0, s, y * S_ - k.shape[0] * s / 2]]); k = cv2.warpAffine(cv2.GaussianBlur(k, (0, 0), .35 / s) if s < .7 else k, M, (W, H), flags=cv2.INTER_LINEAR); return x * (1 - k[..., 3:]) + k[..., :3]
+    k = _i[0]; s = 190 * S_ / k.shape[1] * (1 + .085 * np.exp(-((t - BT(0)) % (60 / 117.005)) * 7) * (t > BT(8) - .01)); M = np.float32([[s, 0, X - k.shape[1] * s / 2], [0, s, y * S_ - k.shape[0] * s / 2]]); k = cv2.warpAffine(cv2.GaussianBlur(k, (0, 0), .35 / s) if s < .7 else k, M, (W, H), flags=cv2.INTER_LINEAR); return x * (1 - k[..., 3:]) + k[..., :3]
 def lay(x, t4, S_):
     H, W = x.shape[:2]; t4 = cv2.resize(t4, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; a = t4[..., 3:]; sh = cv2.warpAffine(a[..., 0], np.float32([[1, 0, 10 * S_], [0, 1, 22 * S_]]), (W, H)); sh = .34 * cv2.GaussianBlur(sh, (0, 0), 30 * S_) + .30 * cv2.GaussianBlur(sh, (0, 0), 8 * S_); return x * (1 - sh[..., None]) * (1 - a) + t4[..., :3] * a
 # number plates of visitors, in the locked picture: (x0, y0, x1, y1)
@@ -100,9 +103,9 @@ def frame(f, S_, fine, T):
     W = round(1080 * S_)
     if d is None or n is None: x = n if d is None else d
     else: m = np.clip(p * W - np.arange(W), 0, 1).astype(np.float32)[None, :, None]; x = d * m + n * (1 - m)
-    x = handle(x, p, S_)
+    x = handle(x, p, S_, t)
     if T and os.path.exists(f'{T}/{f:05d}.png'): x = lay(x, cv2.imread(f'{T}/{f:05d}.png', -1), S_)
-    if t > 24.2: x = badge(x, t - 24.2, S_)
+    if t > 24.45: x = badge(x, t - 24.45, S_)
     return (np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)
 if __name__ == '__main__':
     m = sys.argv[1]; L = {}

@@ -1,8 +1,14 @@
-# Videos 5 and 6: "Siang atau Malam" and "Narik Ikan" (60 fps, no music)
+# Videos 5 and 6: "Siang atau Malam" and "Narik Ikan" (60 fps, timed to a song)
 
 Run inside `source/v7`. Raw footage is not in the repo (it holds GPS data); put it in `source/vid/dl2/`. Needs `source/models/rife422l.onnx`, three.js (`export THREE=path/to/node_modules/three`) and Playwright (`NODE_PATH`).
 
 Shared: `src.py` (extracts frames), `ai.py` / `ai.sh` (AI slow motion), `look.py` (colour: warm day, blue night), `snd.py` (sound tools), `type.sh` (3D words from `../v5/type.js`), `cover.py`, `finish.sh`, `all.sh` (everything in the background).
+
+The songs are not in the repo (they belong to their makers). Both videos are timed so that the song starts at second 0, which also fits when the sound is picked inside TikTok:
+- Video 5: "DJ Amnesia Style Babad", 117 BPM, first beat at .349 s, drop on beat 8 (4.45 s). `BT(n)` in `wipe.py` is the time of beat n
+- Video 6: "Kyaza rmx", 120 BPM, drop on beat 16 (8.0 s)
+
+`soundA.py` / `soundB.py out.wav song.wav` mixes the song with the real sound; without the song file you get the version to upload with the sound added in the app.
 
 **Video 5, Siang atau Malam** (`wipe.py`, `soundA.py`)
 1. `python3 -I reg.py park` (also `warung`, `pond`, `strike`): finds the same points in the day and the night footage and locks both onto each other, about 1 to 2 px off

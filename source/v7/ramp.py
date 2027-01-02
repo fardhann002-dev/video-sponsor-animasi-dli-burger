@@ -115,7 +115,7 @@ def frame(f, S_, fine):
     elif c.i + 1 < len(CL) and c.b - b < XF: o, k = CL[c.i + 1], .5 + (c.b - b) / XF / 2
     x = tint(grade(expose(c, b, S_, fine).astype(np.float32), c.d.get('g', 'day'), f), c.d.get('g', 'day'))
     if o is not None: k = k * k * (3 - 2 * k); x = x * k + tint(grade(expose(o, b, S_, fine).astype(np.float32), o.d.get('g', 'day'), f), o.d.get('g', 'day')) * (1 - k)
-    x = lay(x, f, S_); t = (b - 56.6) * BEAT; x = badge(x, t, S_, 1500, 138, 172) if t > 0 else x
+    x = lay(x, f, S_); t = (b - 55.7) * BEAT; x = badge(x, t, S_, 1500, 138, 172) if t > 0 else x
     return (np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)
 def ranges():
     """source frames used per clip"""
