@@ -15,7 +15,7 @@ SHOTS = [
  dict(b=15.5, clip='6648', s=15.35, v=.62, k=2.9, z=1.05, c=(.5, .55), tr='zin'),
  dict(b=19.5, clip='6648', s=18.3, v=.5, z=1.42, c=(.68, .60), tr='spin'),
  dict(b=21, clip='4218', s=3.2, v=.5, z=1.15, c=(.5, .7), tr='zout'),
- dict(b=22.5, clip='4218', s=7.6, v=.6, z=1.35, c=(.55, .68), tr='zin'),
+ dict(b=22.5, clip='4203', s=35.6, v=.6, z=1.3, c=(.70, .46), tr='zin'),
  dict(b=23.5, clip='4198', s=9.9, v=.5, z=1.1, c=(.5, .5), tr='U'),
  dict(b=25, clip='4198', s=11.8, v=.4, z=1.45, c=(.55, .42), tr='zin'),
  dict(b=26, clip='4246', s=23.4, v=.8, z=1.15, c=(.5, .5), tr='zout'),
@@ -29,15 +29,16 @@ SHOTS = [
  dict(b=37, clip='4222', s=15.1, v=.6, z=1.1, c=(.3, .55), tr='R', **N),
  dict(b=38.5, clip='4222', s=16.9, v=.9, z=1.08, c=(.6, .55), tr='L', **N),
  dict(b=39.5, clip='4222', s=19.3, v=.5, z=1.25, c=(.32, .55), tr='zin', **N),
- dict(b=42.5, clip='4222', s=30.9, v=.32, k=1.2, z=1.05, c=(.52, .5), tr='zout', **N),
+ dict(b=42.5, clip='4222', s=30.7, v=.32, k=.9, z=1.28, gr=.02, p=.6, c=(.40, .47), tr='zout', **N),
+ dict(b=47.5, clip='4222', s=34.35, v=.36, k=1.0, z=1.02, gr=.004, p=.7, c=(.645, .5), tr='zout', **N),
 ]
 WORDS = [
  dict(id='tarik', keys=[(-.1, 540, 500, 1.)], out=3.72, still=1),
  dict(id='naik', keys=[(15.5, 540, 520, 1.12)], out=19.3),
  dict(id='giliran', keys=[(43.0, 540, 385, .84)], out=99),
- dict(id='name', keys=[(47.5, 618, 1500, .72)], out=99, d=-1),
+ dict(id='name', keys=[(47.5, 545, 1500, .58)], out=99, d=-1),
 ]
-BADGE = (47.4, 1500, 138, 172)
+BADGE = (47.4, 1500, 124, 146)
 # real voices: "wow, ada ikan..." / "angkat, angkat, angkat!" right before the drop / "gede, gede, gede!" while the bass rests. QUIET: clips whose own sound is not used
 VO = [(.25, '6648', 0, 3.6, -16, 170), (5.05, '4222', 5.0, 2.6, -13, 170), (21.35, '4222', 13.0, 2.4, -14, 170)]
-QUIET = ('6692', '4222', '6648', '4218', '4198', '6673', '6705')
+QUIET = ('6692', '4222', '4203', '6648', '4218', '4198', '6673', '6705')

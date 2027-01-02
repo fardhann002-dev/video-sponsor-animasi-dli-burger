@@ -7,9 +7,10 @@ H = json.load(open(f'{A8}/{E.SONG}.json')); D0 = T(E.DROP) - .03
 # hits: (second, strength). Bass after the drop; before it, and while the bass rests, the clearest stabs, softer
 LOW = [(t, 1.) for t, s in H['low'] if t >= D0]; MID = [(t, .42 * min(s, 1.2)) for t, s in H['mid'] if s >= .7 and (t < D0 - .15 or any(T(a) < t < T(b) for a, b in E.REST))]
 HITS = sorted([(t, a * E.ACCENT.get(round((t - E.B0) / P * 2) / 2, 1.)) for t, a in LOW + MID]); HT, HA = np.array([h[0] for h in HITS]), np.array([h[1] for h in HITS]); SG = np.array([1 if i % 2 else -1 for i in range(len(HITS))])
-def env(t, dec, att=75.):
-    """how strongly the last hits still sound at time t"""
-    u = t - HT; return np.where(u > 0, (1 - np.exp(-att * np.maximum(u, 0))) * np.exp(-dec * np.maximum(u, 0)), 0) * HA
+RISE, LEAD = .058, .026
+def env(t, dec):
+    """how strongly the last hits still sound at time t: swells over three to four frames around the beat, then fades"""
+    u = t - HT + LEAD; q = np.clip(u / RISE, 0, 1); return q * q * (3 - 2 * q) * np.exp(-dec * np.maximum(u - RISE, 0)) * HA
 SH = E.SHOTS
 for i, s in enumerate(SH):
     s['i'] = i; s['t0'] = T(s['b']) if i else 0.; s['t1'] = T(SH[i + 1]['b']) if i + 1 < len(SH) else END; s.setdefault('v', .5); s.setdefault('k', 2.2); s.setdefault('z', 1.1); s.setdefault('c', (.5, .5)); s.setdefault('tr', 'zin'); s.setdefault('g', 'day')
@@ -20,7 +21,7 @@ for i, s in enumerate(SH):
 # ---------- moves
 def rest(s, t):
     """log zoom, tilt, shift of a shot without the cut: slow push in plus a punch on every hit"""
-    e = env(t, 7.5); f = env(t, 10.); u = t - HT; w = np.where(u > 0, np.sin(2 * np.pi * 7.5 * np.maximum(u, 0)), 0); q = s.get('p', 1.); return np.log(s['z']) + .045 * (t - s['t0']) + .165 * q * e.sum(), 1.5 * q * (e * SG).sum() + s.get('r', 0), 9 * q * (f * w * SG).sum(), 15 * q * (f * w).sum()
+    e = env(t, 7.5); f = env(t, 10.); u = t - HT + LEAD; w = np.sin(2 * np.pi * 6.5 * np.maximum(u, 0)); q = s.get('p', 1.); return np.log(s['z']) + s.get('gr', .045) * (t - s['t0']) + .165 * q * e.sum(), 1.5 * q * (e * SG).sum() + s.get('r', 0), 9 * q * (f * w * SG).sum(), 15 * q * (f * w).sum()
 OUT, W0, H0 = .125, 1080., 1920.
 MOVE = dict(zin=((.90, 0, 0, 0), (-.34, 0, 0, 0)), zout=((-.45, 0, 0, 0), (.85, 0, 0, 0)), L=((.25, -.95, 0, 0), (.42, .80, 0, 0)), R=((.25, .95, 0, 0), (.42, -.80, 0, 0)), U=((.25, 0, -.85, 0), (.42, 0, .65, 0)), D=((.25, 0, .85, 0), (.42, 0, -.65, 0)), spin=((.50, 0, 0, 34), (.50, 0, 0, -34)), spinb=((.50, 0, 0, -34), (.50, 0, 0, 34)), cut=((0, 0, 0, 0), (0, 0, 0, 0)))
 def cutmove(s, t):
@@ -30,7 +31,7 @@ def cutmove(s, t):
     return m
 def pose(s, t):
     """3x3: picture of 1080x1920 -> screen"""
-    z, r, dx, dy = rest(s, t); m = cutmove(s, t); k0 = np.exp(np.log(s['z']) + .045 * (t - s['t0'])); wd = WIDE.get(s.get('clip'), 0); k0 = max(k0, 1.02)
+    z, r, dx, dy = rest(s, t); m = cutmove(s, t); k0 = np.exp(np.log(s['z']) + s.get('gr', .045) * (t - s['t0'])); wd = WIDE.get(s.get('clip'), 0); k0 = max(k0, 1.02)
     cx = float(np.clip(s['c'][0] * W0, W0 / 2 / k0 - wd, W0 + wd - W0 / 2 / k0)); cy = float(np.clip(s['c'][1] * H0, H0 / 2 / k0, H0 - H0 / 2 / k0)); k = np.exp(max(z, np.log(k0)) + m[0]); a = np.deg2rad(r + m[3]); k *= 1 + abs(np.sin(np.deg2rad(r))) * .8; c_, s_ = k * np.cos(a), k * np.sin(a)
     Q = np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1.]]); return np.array([[1, 0, W0 / 2 + dx + m[1] * W0], [0, 1, H0 / 2 + dy + m[2] * H0], [0, 0, 1]]) @ Q @ np.array([[1, 0, -cx], [0, 1, -cy], [0, 0, 1]])
 # ---------- pictures
@@ -113,7 +114,7 @@ def words(x, t, S_):
 def frame(f, S_, fine):
     t = (f + .5) / FPS; s = next(q for q in SH if t < q['t1'] or q is SH[-1]); x = shot(s, t, S_, fine, f).astype(np.float32); m = np.abs(cutmove(s, t)); e = env(t, 13.).sum(); a = (5.5 * e + 9 * min(m[0] + m[1] + m[2] + m[3] / 34, 1)) * S_
     if a > .5: h, w = x.shape[:2]; x[..., 2] = cv2.warpAffine(x[..., 2], np.float32([[1, 0, a], [0, 1, 0]]), (w, h), borderMode=cv2.BORDER_REPLICATE); x[..., 0] = cv2.warpAffine(x[..., 0], np.float32([[1, 0, -a], [0, 1, 0]]), (w, h), borderMode=cv2.BORDER_REPLICATE)
-    x = np.clip(x, 0, 1); x = x * (1 + .13 * e); x = words(x, t, S_)
+    x = np.clip(x, 0, 1); x = x * (1 + .06 * e); x = words(x, t, S_)
     if E.BADGE and t > T(E.BADGE[0]): b = T(E.BADGE[0]); k = 1 + .10 * env(t, 8.).sum(); x = badge(np.clip(x, 0, 1).astype(np.float32), (t - b) * 2.2, S_, E.BADGE[1], E.BADGE[2] * k, E.BADGE[3])
     return (np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)
 def used():
