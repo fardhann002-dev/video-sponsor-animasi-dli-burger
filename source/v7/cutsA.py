@@ -25,8 +25,8 @@ WORDS = [
  dict(id='tim', keys=[(-.7, 540, 372, 1.)], out=1.95, still=1),
  dict(id='siang', keys=[(-.7, 270, 560, .53), (1.95, 540, 560, 1.12), (2.95, -500, 560, 1.)], out=3.6, still=1),
  dict(id='malam', keys=[(-.7, 810, 560, .53), (1.95, 1700, 560, .9), (2.95, 540, 560, .98)], out=3.9, still=1, d=-1),
- dict(id='siang', keys=[(32, 270, 560, .53)], out=99),
- dict(id='malam', keys=[(32, 810, 560, .53)], out=99, d=-1),
+ dict(id='siang', keys=[(32, 275, 556, .47)], out=99),
+ dict(id='malam', keys=[(32, 802, 556, .47)], out=99, d=-1),
  dict(id='tim', keys=[(33, 540, 372, .96)], out=99),
  dict(id='vote', keys=[(35, 540, 1560, 1.)], out=99, d=-1),
 ]
