@@ -2,7 +2,7 @@
 import sys; from snd import *; import jj
 E, T = jj.E, jj.END; N = int(T * SR); M = np.zeros((N + SR * 3, 2)); FX = M.copy(); tq = np.arange(N) / SR; e, pn = np.zeros(N), np.zeros(N)
 # how loud / how long the air is for each kind of cut: a clean cut is only a breath, a slide or a card flip really swishes
-LOUD = dict(cut=.16, blink=.30, iris=.5, diag=.5, down=.5, blinds=.45); LONG = dict(flip=1.5, peekL=1.3, peekR=1.3, strips=1.3, vstrips=1.3, iris=1.4, blink=1.5)
+LOUD = dict(cut=.16, blink=.30, iris=.5, diag=.5, down=.5, blinds=.45); LONG = dict(sweep=1.4, pushL=1.2, flip=1.5, peekL=1.3, peekR=1.3, strips=1.3, vstrips=1.3, iris=1.4, blink=1.5)
 side = dict(L=-.5, R=.5, pushL=-.5, pushR=.5, peekL=-.5, peekR=.5)
 def swish(t0, g, w=1., p=0.): global e, pn; q = g * np.exp(-((tq - t0 + .025) / (np.where(tq < t0 - .025, .075, .05) * w)) ** 2); e = np.maximum(e, q); pn += q * p
 for s in jj.SH[1:]:

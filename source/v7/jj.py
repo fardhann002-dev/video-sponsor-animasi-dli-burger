@@ -94,7 +94,7 @@ G = dict(day=1.09, night=-.09, split=.5)
 def line(s, t):
     """sun/moon line of a locked pair: 1 = all day, 0 = all night. A flip is (beat, day | night | split | number, shape)"""
     g = lambda w: G.get(w, w); p = g(s['flips'][0][1])
-    for b, w, *_ in s['flips'][1:]: u = max(t - T(b) + .085, 0); p += (g(w) - p) * (1 - np.exp(-(u / .085) ** 2.2) if w in ('day', 'night') else 1 - np.exp(-13 * u) * np.cos(9 * u))
+    for b, w, *_ in s['flips'][1:]: u = max(t - T(b) + .13, 0); p += (g(w) - p) * (1 - np.exp(-(u / .15) ** 2.6) if w in ('day', 'night') else 1 - np.exp(-13 * u) * np.cos(9 * u))
     return p + (.045 * (env(t, 8.) * SG).sum() if .3 < p < .7 else 0)        # resting in the middle it is knocked about by the bass
 XY = {}
 def grid(W, H_):
@@ -138,7 +138,7 @@ def shot(s, t, S_, fine, f):
     else: v = abs(line(s, t + .008) - line(s, t - .008)) * W; m = np.clip((p * W - np.arange(W)) / max(v, 1) + .5, 0, 1).astype(np.float32)[None, :, None]; x = pic_['day'] * m + pic_['night'] * (1 - m)
     return wipe.handle(x, p, S_) if -.07 < p < 1.07 else x
 # ---------- transitions that show both pictures
-TWO = dict(pushL=(.10, .13), pushR=(.10, .13), pushU=(.10, .13), pushD=(.10, .13), peekL=(.50, .10), peekR=(.50, .10), strips=(.10, .17), vstrips=(.10, .17), iris=(.08, .20), diag=(.09, .15), down=(.09, .15), blinds=(.09, .15), flip=(.14, .17), blink=(.20, .24))
+TWO = dict(sweep=(.15, .19), pushL=(.13, .17), pushR=(.10, .13), pushU=(.10, .13), pushD=(.10, .13), peekL=(.50, .10), peekR=(.50, .10), strips=(.10, .17), vstrips=(.10, .17), iris=(.08, .20), diag=(.09, .15), down=(.09, .15), blinds=(.09, .15), flip=(.14, .17), blink=(.20, .24))
 def sig(x, n=2.6): x = np.clip(x, 0, 1); return x ** n / (x ** n + (1 - x) ** n)
 def slide(P, off, v, ax):
     """P: pictures side by side along axis ax; cut out one screen at offset off (in px) with v px of motion blur"""
@@ -153,6 +153,9 @@ def seam(x, pos, S_, ax):
 def peekq(u): return float(np.interp(u, [-.50, -.33, -.27, -.13], [0, 1, 1, 0])), sig((u + .15) / .25)
 def two(kind, A, B, u, S_, s):
     h, w = A.shape[:2]; sh = .72 / FPS; a_, b_ = TWO[kind]; x = (u + a_) / (a_ + b_); dx = sh / (a_ + b_)
+    if kind == 'sweep':                                                 # the sun/moon line: day always left of it, night always right
+        f = lambda x: 1.09 - 1.18 * sig(x, 2.2) if s['g'] == 'night' else -.09 + 1.18 * sig(x, 2.2); p, v = f(x), abs(f(x + dx / 2) - f(x - dx / 2)) * w; D, M_ = (A, B) if s['g'] == 'night' else (B, A)
+        m = np.clip((p * w - np.arange(w)) / max(v, 1) + .5, 0, 1).astype(np.float32)[None, :, None]; return wipe.handle(D * m + M_ * (1 - m), p, S_)
     if kind[:4] == 'push':
         ax = int(kind[4] in 'LR'); n = w if ax else h; p, v = sig(x), (sig(x + dx / 2) - sig(x - dx / 2)) * n
         if kind[4] in 'LU': return seam(slide([A, B], p * n, v, ax), (1 - p) * n, S_, ax)
