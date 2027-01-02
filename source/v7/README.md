@@ -5,8 +5,8 @@
 Beat edit ("jedag-jedug"):
 - `hits.py song48k.wav bpm firstBeat seconds out.json` finds every bass hit in the song
 - `cutsA.py` (video 5) and `cutsB.py` (video 6) are the edit lists: which clip on which beat, speed, zoom, cut, words, voices
-- `jj.py` renders them: on every hit the camera punches in and the footage speeds up, between hits it floats; cuts are .2 s whips, zooms and spins that land on the beat. Nothing flashes white
-- `soundjj.py out.wav [song.wav]` mixes the sound, `bash alljj.sh` renders both videos (resumes where it stopped); the covers come from `cover.py`
+- `jj.py` renders them. The cuts are mixed on purpose: about half are clean cuts on the beat with quick runs in between, the rest are slides with the next scene pushing in (`pushL/R/U/D`), a slide that peeks first (`peekL/R`), strips, a circle, a diagonal wipe, blinds, a card flip, a blink, and stacked pictures (`subs`). `h` sets how a shot takes the bass: punch in, sway, bounce, jump to a closer crop, or nothing. Never the same kind twice in a row, and nothing flashes white
+- `soundjj.py out.wav [song.wav]` mixes the sound, `O=name bash alljj.sh` renders both videos into `vid/a8/name_cuts*` (resumes where it stopped, so use a new name for a new version); the covers come from `cover.py`
 
 Run inside `source/v7`. Raw footage is not in the repo (it holds GPS data); put it in `source/vid/dl2/`. Needs `source/models/rife422l.onnx`, three.js (`export THREE=path/to/node_modules/three`) and Playwright (`NODE_PATH`).
 
