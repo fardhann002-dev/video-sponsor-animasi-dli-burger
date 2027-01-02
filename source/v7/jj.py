@@ -1,9 +1,9 @@
 """Beat edit ("jedag-jedug"): the camera punches on every bass hit, the footage speeds up on the hit and floats in between, cuts are fast whips that land exactly on the beat.
 usage: EDIT=cutsA|cutsB jj.py need | flow part parts | words | frames outDir scale a:b ... | info"""
 import os, sys, json, importlib, subprocess, numpy as np, cv2
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R + '/v7'); from look import grade, tint, badge; import wipe
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R + '/v7', R + '/v8']; from look import grade, tint, badge; import wipe
 cv2.setNumThreads(1); E = importlib.import_module(os.environ.get('EDIT', 'cutsB')); FPS, A7, A8 = 60, R + '/vid/a7', R + '/vid/a8'; P = 60 / E.BPM; T = lambda b: E.B0 + b * P; END = T(E.END); N = round(END * FPS); WIDE = {'4222': 180, '4220': 180}
-H = json.load(open(f'{A8}/{E.SONG}.json')); D0 = T(E.DROP) - .03
+H = {k: [(t - getattr(E, 'OFF', 0), a) for t, a in v] for k, v in json.load(open(f'{A8}/{E.SONG}.json')).items()}; D0 = T(E.DROP) - .03
 # hits: (second, strength). Bass after the drop; before it, and while the bass rests, the clearest stabs, softer
 LOW = [(t, 1.) for t, s in H['low'] if t >= D0]; MID = [(t, .42 * min(s, 1.2)) for t, s in H['mid'] if s >= .7 and (t < D0 - .15 or any(T(a) < t < T(b) for a, b in E.REST))]
 HITS = sorted([(t, a * E.ACCENT.get(round((t - E.B0) / P * 2) / 2, 1.)) for t, a in LOW + MID]); HT, HA = np.array([h[0] for h in HITS]), np.array([h[1] for h in HITS]); SG = np.array([1 if i % 2 else -1 for i in range(len(HITS))])
@@ -60,7 +60,9 @@ def have(n):
     return LAST[n]
 _f, YX = {}, {}
 def flow(n, i):
-    if (n, i) not in _f: _f.clear(); q = np.load(f'{A8}/flow/{n}_{i:05d}.npy').astype(np.float32); w, h = pic(n, i).shape[1], 1920; up = lambda a: cv2.resize(a, (w, h), interpolation=cv2.INTER_LINEAR); _f[n, i] = np.stack([up(q[0]), up(q[1])]), np.stack([up(q[2]), up(q[3])]), up(q[4])[..., None]
+    if (n, i) not in _f:
+        if len(_f) > 3: _f.clear()
+        q = np.load(f'{A8}/flow/{n}_{i:05d}.npy').astype(np.float32); w, h = pic(n, i).shape[1], 1920; up = lambda a: cv2.resize(a, (w, h), interpolation=cv2.INTER_LINEAR); _f[n, i] = np.stack([up(q[0]), up(q[1])]), np.stack([up(q[2]), up(q[3])]), up(q[4])[..., None]
     return _f[n, i]
 def mid(n, x, fine):
     i = int(np.floor(x)); f = x - i
@@ -74,6 +76,11 @@ def where(s, t, side=None):
     d = float(np.interp(t, s['gt'], s['gs'])) * 30
     if 'pair' not in s: n = s['clip']; h = have(n); return n, float(np.clip(s['s'] * 30 + d, h[0], h[-1] - .01)), np.eye(3)
     g = wipe.REG[s['pair']]; n = str(g[side + 'c']); o, L = int(g[side + '0']), len(g[side]) - 2; x = s.get('f', dict(day=4, night=4))[side] + d; x = x % (2 * L); x = 2 * L - x if x > L else x; i = int(x); f = x - i; M = g[side]; return n, o + min(x, L - .01), M[i] * (1 - f) + M[min(i + 1, L)] * f
+def moments(s, t, side=None):
+    """source frames seen during one exposure; more than one when the footage races, so it blurs like a real camera"""
+    sh = .80 / FPS; n, x, M = where(s, t, side)
+    if side: return n, [x], M
+    a, b = where(s, t - sh / 2)[1], where(s, t + sh / 2)[1]; K = int(np.clip(np.ceil((b - a) / .24), 1, 7)); return n, [x] if K < 3 else [a + (b - a) * (j + .5) / K for j in range(K)], M
 def plates(im, s, side, M):
     B = wipe.PLATE.get((s.get('pair'), side))
     if not B: return im
@@ -83,9 +90,9 @@ def plates(im, s, side, M):
 LIN = ((np.arange(256) / 255.) ** 2.2).astype(np.float32); CR = np.array([[0, 1080, 0, 1080, 540], [0, 0, 1920, 1920, 960], [1] * 5], np.float64)
 def view(s, t, S_, fine, side=None):
     """one shot at one moment with real motion blur"""
-    n, x, M = where(s, t, side); im = plates(mid(n, x, fine), s, side, M); wd = (im.shape[1] - 1080) / 2
+    n, X_, M = moments(s, t, side); X_ = X_ if fine else X_[len(X_) // 2:][:1]; im = plates(mid(n, X_[0], fine), s, side, M); wd = (im.shape[1] - 1080) / 2
     if side: z, cx, cy = E.PAIRCAM[s['pair']]; M = np.array([[z, 0, 540 - z * cx], [0, z, 960 - z * cy], [0, 0, 1]]) @ M
-    sh = .72 / FPS; A, B = pose(s, t - sh / 2), pose(s, t + sh / 2); dp = np.hypot(*((A - B) @ CR)[:2]).max() * S_; K = int(np.clip(dp / 9, 1, 26)); q = S_ * (.5 if dp > 90 * S_ and S_ > .6 else 1); W, H_ = round(1080 * S_), round(1920 * S_); w, h = round(1080 * q), round(1920 * q); L = cv2.LUT(im, LIN); acc = np.zeros((h, w, 3), np.float32)
+    sh = .72 / FPS; A, B = pose(s, t - sh / 2), pose(s, t + sh / 2); dp = np.hypot(*((A - B) @ CR)[:2]).max() * S_; K = int(np.clip(dp / 9, 1, 26)); q = S_ * (.5 if dp > 90 * S_ and S_ > .6 else 1); W, H_ = round(1080 * S_), round(1920 * S_); w, h = round(1080 * q), round(1920 * q); L = cv2.LUT(im, LIN) if len(X_) == 1 else sum(cv2.LUT(mid(n, x, fine), LIN) for x in X_) / np.float32(len(X_)); acc = np.zeros((h, w, 3), np.float32)
     for j in range(K): V = np.diag([q, q, 1]) @ pose(s, t + sh * ((j + .5) / K - .5)) @ M @ np.array([[1, 0, -wd], [0, 1, 0], [0, 0, 1.]]); acc += cv2.warpAffine(L, V[:2], (w, h), flags=cv2.INTER_CUBIC if K == 1 else cv2.INTER_LINEAR if q > .4 else cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101)
     y = np.power(np.clip(acc / K, 0, 1), 1 / 2.2); return cv2.resize(y, (W, H_), interpolation=cv2.INTER_CUBIC) if q != S_ else y
 def colour(x, kind, f, ev):
@@ -199,6 +206,8 @@ def wstate(w, t):
         q = np.array(q, float); u = t - T(b)
         if v is None: v = q; a0 = T(b); continue
         if u > 0: v = v + (q - v) * (1 - np.exp(-15 * u) * np.cos(10 * u))
+    if 'path' in w: q = np.array(w['path'], float); v = np.array([np.interp(t, [T(b) for b in q[:, 0]], q[:, k]) for k in (1, 2)] + [v[2]])        # follows something in the picture
+    if 'bob' in w: v = v - np.array([0, w['bob'] * abs(np.sin(np.pi * (t - E.B0) / P)), 0])                                                        # hops once per beat
     return v, t - a0
 def words(x, t, S_):
     Hh, W = x.shape[:2]; lay = np.zeros((Hh, W, 4), np.float32); on = False
@@ -228,8 +237,9 @@ def used():
             if not all(t - q['t0'] > .2 for q in s['subs']): add(SH[s['i'] - 1], t)
             [add(q, t) for q in s['subs'] if t > q['t0'] - .09]; return
         for side in (sides(s, t) if 'pair' in s else (None,)):
-            n, x, _ = where(s, t, side); i = int(x)
-            if .04 <= x - i <= .96: L[n, i] = 1
+            n, X_, _ = moments(s, t, side)
+            for x in X_:
+                if .04 <= x - int(x) <= .96: L[n, int(x)] = 1
     for f in range(N): t = (f + .5) / FPS; s = next(q for q in SH if t < q['t1'] or q is SH[-1]); w = window(s, t); [add(q, t) for q in (w[1:] if w else (s,))]
     return sorted(L)
 if __name__ == '__main__':
@@ -244,7 +254,7 @@ if __name__ == '__main__':
             if os.path.exists(p): continue
             (a, x), (b, y) = ai.pic(n, i), ai.pic(n, i + 1); W, h, G, D, _ = ai.const(a.shape[1], 1920); f0, f1, k = ai.s.run(ai.X, {'img0': x, 'img1': y, 'timestep': np.full((1, 1, 1, 1), .5, np.float32), 'tenFlow_div': D, 'backwarp_tenGrid': G}); c = a.shape[1] / 2; q = np.stack([f0[0, 0] * c, f0[0, 1] * 960, f1[0, 0] * c, f1[0, 1] * 960, k[0, 0]]); np.save(p + '.tmp.npy', np.stack([cv2.resize(v.astype(np.float32), (W // 2, h // 2), interpolation=cv2.INTER_AREA) for v in q]).astype(np.float16)); os.replace(p + '.tmp.npy', p)
     elif m == 'words':
-        os.makedirs(A8 + '/word', exist_ok=True); json.dump({i: [dict(id=i, t=2.6, q=9, x=540, y=960, s=1.)] for i in ('siang', 'malam', 'tim', 'vote', 'tarik', 'naik', 'giliran', 'name')}, open(A8 + '/word.json', 'w')); subprocess.run(['node', '../v5/type_shoot.js', A8 + '/word.json', A8 + '/word'], check=True)
+        os.makedirs(A8 + '/word', exist_ok=True); json.dump({i: [dict(id=i, t=2.6, q=9, x=540, y=960, s=1.)] for i in {w['id'] for w in E.WORDS}}, open(A8 + '/word_' + os.environ.get('EDIT', 'cutsB') + '.json', 'w')); subprocess.run(['node', '../v5/type_shoot.js', A8 + '/word_' + os.environ.get('EDIT', 'cutsB') + '.json', A8 + '/word'], check=True)
     else:
         out, S_ = sys.argv[2], float(sys.argv[3]); os.makedirs(out, exist_ok=True)
         for r in sys.argv[4:]:

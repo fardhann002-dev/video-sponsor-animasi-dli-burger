@@ -33,9 +33,9 @@ def duck(FX, V, by=.5):
     e = np.ones(len(FX)); t = np.arange(len(FX)) / SR
     for a, d in V: e -= by * np.clip((t - a + .1) / .12, 0, 1) * np.clip((a + d - t) / .2, 0, 1)
     return FX * e[:, None]
-def song(path, T, N, V=(), g=-15.5, by=.45, fade=1.3):
-    """the song from its very first second (so it also fits when the sound is picked inside TikTok), a little lower under the real voices V"""
-    w = wave.open(path); x = np.frombuffer(w.readframes(int((T + 1) * SR)), np.int16).reshape(-1, 2) / 32768.; x = lvl(x, g); O = np.zeros((N, 2)); n = min(len(x), int(T * SR)); O[:n] = x[:n]; k = int(fade * SR); O[int(T * SR) - k:int(T * SR)] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]; return duck(O, V, by)
+def song(path, T, N, V=(), g=-15.5, by=.45, fade=1.3, off=0.):
+    """the song from second off (0 = its very start, so it also fits when the sound is picked inside TikTok), a little lower under the real voices V"""
+    w = wave.open(path); w.setpos(int(off * SR)); x = np.frombuffer(w.readframes(int((T + 1) * SR)), np.int16).reshape(-1, 2) / 32768.; x = lvl(x, g); O = np.zeros((N, 2)); n = min(len(x), int(T * SR)); O[:n] = x[:n]; k = int(fade * SR); O[int(T * SR) - k:int(T * SR)] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]; return duck(O, V, by)
 def save(OUT, X, T):
     O = np.tanh(X[:int(T * SR)] * 1.05); O *= min(1, .85 / np.abs(O).max()); k = int(.45 * SR); O[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]; w = wave.open(OUT, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((O * 32767).astype(np.int16).tobytes()); w.close()
     print('%.2f s peak %.2f nan %s | half-second levels %s' % (T, np.abs(O).max(), np.isnan(O).any(), ' '.join('%.0f' % db(O[int(t * SR):int((t + .5) * SR)]) for t in np.arange(0, T - .1, .5))))
